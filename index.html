@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIANT FM on the FM-1 · Field Guide</title>
+<meta name="description" content="An interactive, visual guide to JIANT FM, Juan Jiant's firmware for the M-VAVE FM-1: from first sound to step FX, songs and the generator, with the real firmware running in your browser.">
+<meta name="theme-color" content="#0b0a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b0a10'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23a77bff' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214a">
+</head>
+<body data-depth="novice">
+<header class="topbar">
+  <button class="menu-btn" aria-label="Open the chapter list" aria-expanded="false">☰</button>
+  <a class="brand" href="#home">
+    <span class="logo" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i><i style="background:var(--t5)"></i><i style="background:var(--t6)"></i></span>
+    <span><b>JIANT FM Field Guide</b><small>for the M-VAVE FM-1</small></span>
+  </a>
+  <div class="search" role="search">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" fill="none" stroke-width="2"/><line x1="11" y1="11" x2="15" y2="15" stroke="currentColor" stroke-width="2"/></svg>
+    <input id="search" type="search" placeholder="Search the guide… (press /)" aria-label="Search the guide" autocomplete="off">
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <button class="emu-toggle" data-emu-toggle aria-pressed="false" title="Play JIANT FM right here: the real V10.9.07 firmware in your browser">🎹 <span>Live FM-1</span></button>
+  <div class="level-pick" role="group" aria-label="How much detail">
+    <button data-depth="novice" title="Only the essentials">Beginner</button>
+    <button data-depth="core" title="Everything you need to make tracks">Core</button>
+    <button data-depth="advanced" title="Every detail">Everything</button>
+  </div>
+</header>
+<div class="wrap">
+<nav class="side" aria-label="Chapters">
+  <div class="level-pick nav-level" role="group" aria-label="How much detail">
+    <button data-depth="novice" title="Only the essentials">Beginner</button>
+    <button data-depth="core" title="Everything you need to make tracks">Core</button>
+    <button data-depth="advanced" title="Every detail">Everything</button>
+  </div>
+  <h4>Start</h4>
+  <a href="#home"><span class="dot" style="background:var(--t1)"></span>Welcome</a>
+  <a href="#learn"><span class="dot" style="background:var(--novice)"></span><b>Learn from scratch</b></a>
+  <a href="#basics"><span class="dot" style="background:var(--novice)"></span>Sound &amp; music from zero</a>
+  <a href="#coach-sec"><span class="dot" style="background:var(--novice)"></span>I want to… (step by step)</a>
+  <a href="#install"><span class="dot" style="background:var(--t1)"></span>Install &amp; try it</a>
+  <a href="#panel"><span class="dot" style="background:var(--t1)"></span>Panel map</a>
+  <a href="#screens"><span class="dot" style="background:var(--t1)"></span>Read any screen</a>
+  <a href="#combos"><span class="dot" style="background:var(--t1)"></span>Key combos</a>
+  <a href="#quickstart"><span class="dot" style="background:var(--t1)"></span>First jam (guided)</a>
+  <a href="#idm-jam"><span class="dot" style="background:var(--t1)"></span>Advanced jam: euclidean techno</a>
+  <a href="#concepts"><span class="dot" style="background:var(--t1)"></span>How JIANT FM thinks</a>
+  <h4>Making patterns</h4>
+  <a href="#seq"><span class="dot" style="background:var(--t2)"></span>The sequencer</a>
+  <a href="#stepfx-sec"><span class="dot" style="background:var(--t2)"></span>Step FX &amp; conditions</a>
+  <a href="#harmony"><span class="dot" style="background:var(--t2)"></span>Scales &amp; chords</a>
+  <a href="#arp"><span class="dot" style="background:var(--t2)"></span>The arpeggiator</a>
+  <h4>Sound</h4>
+  <a href="#engines"><span class="dot" style="background:var(--t3)"></span>The engines</a>
+  <a href="#drums"><span class="dot" style="background:var(--t3)"></span>DRUM-X</a>
+  <a href="#shaping"><span class="dot" style="background:var(--t3)"></span>Envelopes, LFO, MOD</a>
+  <a href="#fx"><span class="dot" style="background:var(--t3)"></span>Effects</a>
+  <h4>Song &amp; stage</h4>
+  <a href="#song"><span class="dot" style="background:var(--t4)"></span>Parts, songs &amp; GEN</a>
+  <a href="#perform"><span class="dot" style="background:var(--t4)"></span>Playing live</a>
+  <a href="#mix"><span class="dot" style="background:var(--t4)"></span>Mix &amp; master</a>
+  <a href="#saving"><span class="dot" style="background:var(--t4)"></span>Saving &amp; backup</a>
+  <h4>Connect</h4>
+  <a href="#setup"><span class="dot" style="background:var(--t5)"></span>MENU, MIDI &amp; web tools</a>
+  <h4>Deeper</h4>
+  <a href="#versions"><span class="dot" style="background:var(--t6)"></span>Version history</a>
+  <a href="#trouble"><span class="dot" style="background:var(--t6)"></span>Troubleshooting</a>
+  <h4>Reference</h4>
+  <a href="#reference"><span class="dot" style="background:var(--accent)"></span>How do I… &amp; glossary</a>
+  <a href="#sources"><span class="dot" style="background:var(--accent)"></span>Sources &amp; credits</a>
+</nav>
+<main id="main">
+<!-- ===================================================== WELCOME -->
+<section class="chapter" id="home" data-title="Welcome">
+  <div class="hero">
+    <div>
+      <div class="kicker">An unofficial, visual guide</div>
+      <h1>JIANT FM on the M-VAVE FM-1</h1>
+      <p class="lead">JIANT FM is free software for the little FM-1 keyboard that turns it into a small music studio: drums, bass, chords and melodies on up to six tracks, playing together in time, with effects, songs and a song generator, all inside the keyboard.</p>
+      <p>No music experience needed. Start with the course below; it goes from "what is sound?" to your first song, one short lesson at a time.</p>
+      <div class="hero-cta"><a class="btn primary big" href="#learn" id="cta-learn">Start learning from scratch ▶</a><a class="btn big" href="#coach-sec">I want to do something specific</a><button class="btn big" data-emu-open>🎹 Play JIANT FM right here</button></div>
+      <p class="small muted" id="cta-resume" hidden></p>
+      <div class="trackbar" aria-hidden="true"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i><i style="background:var(--t5)"></i><i style="background:var(--t6)"></i></div>
+    </div>
+    <div>
+      <div class="stats" data-level="core">
+        <div class="stat"><b>6</b><span>tracks (four awake by default, six with TRACKS 6)</span></div>
+        <div class="stat"><b>13</b><span>engines: eleven synths, the DRUM-X kit and EXT for outside sound</span></div>
+        <div class="stat"><b>64</b><span>steps per sequence, four sequences A–D per track</span></div>
+        <div class="stat"><b>15</b><span>step FX actions, two per step, each with a condition</span></div>
+        <div class="stat"><b>21</b><span>FX pages, from track sends to the master EQ</span></div>
+        <div class="stat"><b>29</b><span>genres in the song generator, plus EXPLORE and RANDOM</span></div>
+      </div>
+      <div class="cards make-cards only-novice">
+        <div class="card"><h3>🥁 Beats</h3><p>Tap in a drum pattern, or let EUCLID spread the hits for you.</p></div>
+        <div class="card"><h3>🎹 Sounds</h3><p>Hundreds of ready-made sounds on thirteen kinds of synth.</p></div>
+        <div class="card"><h3>🎶 Parts</h3><p>Bass, chords and melody, each on its own track, always in key.</p></div>
+        <div class="card"><h3>🎛️ Songs</h3><p>Chain four parts into a song, or let the generator write one.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip only-novice"><b>Tip:</b> words with a dotted underline, like <span class="term-demo">sequencer</span>, explain themselves when you tap them. The switch at the top (<b>Beginner / Core / Everything</b>) shows more detail when you're ready; it starts at Beginner.</div>
+
+  <h2 id="paths">Where to start</h2>
+  <div class="path">
+    <div class="card novice"><span class="badge novice">Beginner</span><h3>Never made music before?</h3>
+      <ul><li><a href="#learn"><b>The course: learn from scratch</b></a> (18 short lessons)</li><li><a href="#basics">Sound and music from zero</a></li><li><a href="#coach-sec">"I want to…": step-by-step goals</a></li><li><a href="#install">Try JIANT FM in your browser, or install it</a></li></ul></div>
+    <div class="card core"><span class="badge core">Core</span><h3>Know synths, new to JIANT FM</h3>
+      <ul><li><a href="#panel">Learn the panel by clicking it</a></li><li><a href="#quickstart">The guided first jam</a></li><li><a href="#concepts">Projects, parts, tracks and sequences</a></li><li><a href="#seq">The sequencer</a> and <a href="#stepfx-sec">step FX</a></li><li><a href="#song">Songs and the generator</a></li></ul></div>
+    <div class="card advanced"><span class="badge advanced">Everything</span><h3>Going deep</h3>
+      <ul><li><a href="#stepfx-sec">Conditions, MONO and POLY steps</a></li><li><a href="#shaping">The MOD matrix and RAMP</a></li><li><a href="#perform">Punch-in FX, live sequences and PADS</a></li><li><a href="#setup">MIDI, the editor and Studio</a></li></ul></div>
+  </div>
+
+  <div data-level="core">
+  <h2 id="what-labs">What's interactive here</h2>
+  <div class="cards">
+    <div class="card"><h3>Live FM-1</h3><p>JIANT FM V10.9.07 itself, built from its source and running in your browser, docked beside any chapter.</p></div>
+    <div class="card"><h3>Panel map</h3><p>Click any knob, button or key of a drawn FM-1 to see what it does, with the keys' meaning for each layer.</p></div>
+    <div class="card"><h3>Screen explainer</h3><p>Twenty real JIANT FM screens: point at any part to learn what it means and which control changes it.</p></div>
+    <div class="card"><h3>EUCLID lab</h3><p>Hits, steps and rotate, worked out with JIANT FM's own rule, drawn on a circle and played.</p></div>
+    <div class="card"><h3>Scale lab</h3><p>See how SNAP, WHITE and SEQ move each of the 27 keys into the scale.</p></div>
+    <div class="card"><h3>FM &amp; analog labs</h3><p>Hear what an FM ratio and feedback, or two detuned oscillators, do to a sound.</p></div>
+  </div>
+  </div>
+
+  <div class="callout note"><b>Unofficial and independent</b>
+    <p>This guide is written from JIANT FM's own manual and source code, in its own words and drawings. It is not made by Juan Jiant, Hügelton Instruments or M-VAVE. When the guide is unsure, it says so with an <span class="badge unverified">unverified</span> badge. JIANT FM changes fast; this guide follows <b>V10.9.07</b> (9 December 2026). The <a href="https://juanjiant-bit.github.io/JIANT/" target="_blank" rel="noopener">official site and manual</a> always win.</p></div>
+  <p class="small muted">Keyboard tips: press <span class="key-name">/</span> to search. Every chapter has Back/Next links at the bottom.</p>
+</section>
+
+<!-- ===================================================== LEARN PATH -->
+<section class="chapter" id="learn" data-title="Learn from scratch">
+  <div class="chapter-head"><div class="kicker">Start · the course</div><h1>Learn from scratch</h1>
+  <p class="lead">Eighteen short lessons, in order. Each one opens the right page; a bar at the bottom of the screen tells you which lesson you're on and takes you to the next. Tick a lesson off when you've done it, and the guide remembers where you are.</p></div>
+  <div id="learn-path"></div>
+  <div class="plain"><b>Don't have an FM-1 yet?</b><p>Lessons 1–3 need only this guide. From lesson 4 on, open the <b>Live FM-1</b>: JIANT FM V10.9.07, built from its own source code and running in your browser, inside this guide. In every step-by-step lesson it lights the control to press and shows what the real screen says, so you can follow without the keyboard.</p><p><button class="btn primary" data-emu-open>🎹 Open the Live FM-1</button></p></div>
+</section>
+
+<!-- ===================================================== BASICS -->
+<section class="chapter" id="basics" data-title="Sound and music from zero">
+  <div class="chapter-head"><div class="kicker">Start · no experience needed</div><h1>Sound and music from zero</h1>
+  <p class="lead">Never made music or touched a synthesizer? Start here. Each idea comes with something to play with, and you can hear every one of them. About 15 minutes, and everything after this will make sense.</p></div>
+  <div class="callout tip"><b>Turn your volume down a bit first.</b> The play buttons make sound in your browser. On a phone, switch off silent mode.</div>
+
+  <h2 id="what-sound">1. What sound is</h2>
+  <p>Everything you hear is air shaking very fast. A guitar string, a speaker or your voice pushes the air back and forth, and your ear picks up the shaking. Three things describe a sound:</p>
+  <div class="cards">
+    <div class="card"><h3>Pitch</h3><p>How high or low. It depends on how many times per second the air shakes: the <b>frequency</b>, counted in hertz (Hz). 100 Hz is a low hum, 1000 Hz a high beep.</p></div>
+    <div class="card"><h3>Loudness</h3><p>How far the air moves each time: the <b>amplitude</b>. Bigger movement, louder sound.</p></div>
+    <div class="card"><h3>Tone colour</h3><p>Why a piano and a trumpet playing the same note sound different. It comes from the <b>shape</b> of the wave, which decides its <b>harmonics</b>.</p></div>
+  </div>
+  <div class="lab"><div class="lab-head"><h3>Play with a sound wave</h3><span class="lab-tag">sound · try it</span></div><div id="b-wave"></div></div>
+  <p class="small muted">Try this: press Play, then drag pitch slowly up. Switch between sine and saw at the same pitch: same note, different colour.</p>
+
+  <h2 id="notes">2. Notes, keys and octaves</h2>
+  <p>Music doesn't use every possible pitch, just a set of fixed steps called <b>notes</b>. They have letter names: C D E F G A B, plus the "in-between" notes on the black keys (C♯, D♯ and so on; ♯ is "sharp", one step up). After B the names start again at C, but higher.</p>
+  <div class="cards">
+    <div class="card"><h3>Semitone</h3><p>The smallest step: from one key to the very next one, white or black.</p></div>
+    <div class="card"><h3>Octave</h3><p>12 semitones. The same note name, twice the frequency. It sounds like "the same note, higher".</p></div>
+    <div class="card"><h3>The number</h3><p>C4, A3, G5: the number says which octave. Middle C is C4. The FM-1 runs from F3 to G5, and OCT− / OCT+ move it up to three octaves either way.</p></div>
+  </div>
+  <div class="lab"><div class="lab-head"><h3>The FM-1's 27 keys</h3><span class="lab-tag">sound · try it</span></div><div id="b-keys"></div></div>
+
+  <h2 id="scales">3. Scales, keys and chords</h2>
+  <p>Some notes sound good together, some clash. A <b>scale</b> is a chosen set of notes that sound good together; the <b>key</b> is its home note. Songs mostly stay inside one scale, which is why they sound "right". A <b>chord</b> is three or more notes of the scale played together; songs move through a few chords, called a <b>chord progression</b>.</p>
+  <div class="lab"><div class="lab-head"><h3>Scales and chords</h3><span class="lab-tag">sound · try it</span></div><div id="b-scale"></div></div>
+  <p class="small muted">JIANT FM can do this thinking for you: one <a href="#harmony">scale</a> holds the whole song, the keys can snap to it, and one key can play a whole chord.</p>
+
+  <h2 id="rhythm">4. Beats, bars, tempo and steps</h2>
+  <p>Rhythm is about <i>when</i> sounds happen. Almost all dance, pop and hip-hop counts in fours.</p>
+  <div class="cards">
+    <div class="card"><h3>Beat</h3><p>The steady pulse you nod to.</p></div>
+    <div class="card"><h3>Tempo (BPM)</h3><p>How fast the beats go: beats per minute.</p></div>
+    <div class="card"><h3>Bar</h3><p>A group of four beats. Music is built from bars: 4, 8, 16 of them.</p></div>
+    <div class="card"><h3>Step</h3><p>A bar cut into 16 equal slots. Each can hold a sound or stay empty.</p></div>
+    <div class="card"><h3>Pattern</h3><p>A row of steps that repeats: a beat, a bass line, a melody. JIANT FM calls each track's pattern a <b>sequence</b>.</p></div>
+    <div class="card"><h3>Sequencer</h3><p>The machine that plays your patterns over and over, perfectly in time. JIANT FM has one for each of its six tracks.</p></div>
+  </div>
+  <div class="lab"><div class="lab-head"><h3>Your first drum machine</h3><span class="lab-tag">sound · try it</span></div><div id="b-rhythm"></div></div>
+  <div class="cards">
+    <div class="card"><h3>The drums, by name</h3><p><b>Kick</b>: the low thump. <b>Snare</b> and <b>clap</b>: the crack on beats 2 and 4. <b>Hi-hats</b>: the ticking (closed = short, open = long). <b>Toms</b>, <b>rim</b>, <b>cowbell</b>: extra colour. DRUM-X has all eight.</p></div>
+    <div class="card"><h3>Swing</h3><p>Pushing every second step slightly late makes a beat feel loose and human. JIANT FM has it per track and for the whole song: see the <a href="#seq">swing lab</a>.</p></div>
+  </div>
+
+  <h2 id="synth">5. What a synthesizer does</h2>
+  <p>A synthesizer builds sound from scratch with a few simple parts. Almost every synth, including most of JIANT FM's engines, follows this path:</p>
+  <div class="basics-flow" role="img" aria-label="Oscillator, then filter, then amplifier with envelope, then effects">
+    <div class="bf"><b>Oscillator</b><small>makes the wave</small></div><span class="arr">→</span>
+    <div class="bf"><b>Filter</b><small>shapes the tone</small></div><span class="arr">→</span>
+    <div class="bf"><b>Amp + envelope</b><small>shapes loudness over time</small></div><span class="arr">→</span>
+    <div class="bf"><b>Effects</b><small>adds space and colour</small></div>
+  </div>
+  <p>Knobs that move by themselves are <b>modulation</b>: an LFO or an envelope turning a knob for you.</p>
+  <h3 id="filter-basics">The filter</h3>
+  <div class="lab"><div class="lab-head"><h3>Filter: bright to dark</h3><span class="lab-tag">sound · try it</span></div><div id="b-filter"></div></div>
+  <h3 id="env-basics">The envelope</h3>
+  <div class="lab"><div class="lab-head"><h3>Envelope: how a note starts and ends</h3><span class="lab-tag">sound · try it</span></div><div id="b-env"></div></div>
+  <h3 id="lfo-basics">The LFO</h3>
+  <div class="lab"><div class="lab-head"><h3>LFO: a hand that turns a knob for you</h3><span class="lab-tag">sound · try it</span></div><div id="b-lfo"></div></div>
+  <div class="cards">
+    <div class="card"><h3>Voices</h3><p>How many notes can sound at once. One voice (<b>mono</b>) is a bass or lead; many (<b>poly</b>) play chords. JIANT FM shares 12 voices across its tracks when both processor cores run (8 on one core).</p></div>
+    <div class="card"><h3>Velocity</h3><p>How hard a note is played, 1–127. JIANT FM reads it from most of the FM-1's keys, and steps store it too.</p></div>
+    <div class="card"><h3>Preset</h3><p>A saved set of knob positions: a ready-made sound. Start from a preset, then change it.</p></div>
+    <div class="card"><h3>Engine</h3><p>The kind of sound-maker on a track: analog-style, FM, phase, a voice, an animal, a string… See <a href="#engines">the engines</a>.</p></div>
+  </div>
+
+  <h2 id="fx-words">6. What effects do</h2>
+  <div class="cards">
+    <div class="card"><h3>Reverb</h3><p>The sound of a room or hall: notes ring on and blend. Makes things feel far away.</p></div>
+    <div class="card"><h3>Delay (echo)</h3><p>Repeats of the sound, in time with the beat. The dub and techno classic.</p></div>
+    <div class="card"><h3>Distortion</h3><p>Pushes the sound until it breaks up: warmer, grittier, louder-feeling.</p></div>
+    <div class="card"><h3>Chorus</h3><p>Copies that drift slightly out of tune: wide, shimmering, a bit dreamy.</p></div>
+    <div class="card"><h3>Compressor</h3><p>Turns loud parts down so everything sits evenly and punches. JIANT FM's OTT is an extreme one.</p></div>
+    <div class="card"><h3>Sidechain "pump"</h3><p>Ducks everything on each kick, so the music breathes. JIANT FM has it on the <a href="#mix">master</a> as DUCK.</p></div>
+  </div>
+
+  <h2 id="mix-words">7. Mixing in one minute</h2>
+  <p>A <b>mixer</b> sets each track's <b>level</b> (volume) and <b>pan</b> (left or right). <b>Mute</b> silences a track, <b>solo</b> plays it alone. <b>Send</b> means routing a bit of a track to a shared effect, so all tracks can sit in the same reverb. The <b>master</b> is the final mix that comes out of the headphone jack.</p>
+
+  <h2 id="next-basics">You're ready</h2>
+  <p>That's the whole vocabulary. Now try it on the FM-1, one goal at a time:</p>
+  <p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a><a class="goal-link" href="#coach-sec" data-goal="sound">Pick a sound</a><a class="goal-link" href="#coach-sec" data-goal="bass">Add a bass line</a><a class="goal-link" href="#coach-sec">All goals</a></p>
+</section>
+
+<!-- ===================================================== COACH -->
+<section class="chapter" id="coach-sec" data-title="I want to… (step-by-step)">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>I want to…</h1>
+  <p class="lead">Pick what you want to do. Each goal goes one step at a time: the controls to touch light up on the drawn FM-1, the screen shows the real JIANT FM screen you should see after the step, and the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button> lets you do it on the real firmware right beside the steps, with the control to press lit up. Each step says why it works.</p></div>
+  <div class="lab"><div class="lab-head"><h3>Goal coach</h3><span class="lab-tag">step by step</span></div><div id="coach"></div></div>
+  <div class="plain"><b>If something doesn't match</b><p>Look at the footer of the screen: it always says where you are, like <b>SEQ · STEP · STEP 1/17</b>. Most surprises come from being on another track (the circle top left) or page. Hold any button to see its layer map. Still lost? The <a href="#trouble">troubleshooting</a> chapter covers the usual surprises.</p></div>
+</section>
+
+<!-- ===================================================== INSTALL -->
+<section class="chapter" id="install" data-title="Install & try it">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Install JIANT FM, or try it first</h1>
+  <p class="lead">You install JIANT FM from a web page, with the FM-1 on a USB cable. You can also play it in the browser with no FM-1 at all.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Firmware is the software inside the FM-1. Installing JIANT FM replaces M-VAVE's own software with this one; the installer can put the original back later. No FM-1 yet? The emulator runs JIANT FM in your browser.</p></div>
+
+  <h2 id="try">Try it without an FM-1</h2>
+  <p>JIANT FM has an <a href="https://juanjiant-bit.github.io/JIANT/emu/" target="_blank" rel="noopener">emulator</a> that runs the same code as the FM-1, with sound. This guide has its own copy of V10.9.07 built in: press <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button> (top right) to play it beside any chapter. Click the drawn controls, or use the computer keyboard; <b>Shift-click</b> holds a button, which is how you open a layer.</p>
+
+  <h2 id="install-steps">Installing, step by step</h2>
+  <ol class="steps">
+    <li>Use <b>Chrome or Edge</b> on a computer (or Chrome on Android with a USB OTG cable). iPhone and iPad can't: no browser there has Web MIDI.</li>
+    <li>Connect the FM-1 <b>straight in</b> with a USB <b>data</b> cable (many cables only charge), with no hub.</li>
+    <li><b>Coming from another custom firmware</b> (Felucca, Skiff, baudgirl or any other)? Use the installer's <b>Return to official</b> first. Writing JIANT FM straight over another custom firmware has left an FM-1 unable to start.</li>
+    <li>Open the <a href="https://juanjiant-bit.github.io/JIANT/webapp/installer/" target="_blank" rel="noopener">web installer</a> and press <b>Install</b>. It checks the FM-1 first and writes only over official V16, official V15 or JIANT FM. Don't unplug the cable while it writes.</li>
+    <li>The FM-1 restarts, draws JIANT FM's signature and opens <b>HOME</b>: one creature for each track. Head to the <a href="#quickstart">first jam</a>.</li>
+  </ol>
+  <div class="callout warn"><b>Before you flash</b><p>Installing is at your own risk, as with any custom firmware. JIANT FM has no user samples: if you come from Felucca, its user samples are lost on install, so keep your WAV files. If something goes wrong half way, don't switch the FM-1 off: replug it and press the same button, and the installer resumes. See <a href="#trouble">Troubleshooting</a>.</p></div>
+
+  <h2 id="updating" data-level="core">Updating and going back</h2>
+  <p data-level="core">Updates install the same way, from the same page. <b>Back up first</b> with the web editor's complete backup (see <a href="#saving">Saving</a>), above all from old versions: since V10.6p JIANT FM keeps six projects, not eight, and very old projects no longer open. Earlier versions stay in the installer's version list.</p>
+  <p data-level="core"><b>Return to official</b> needs M-VAVE's own <code>FM-1.fwsc</code> for V16 or V15, unzipped from M-VAVE's download page (the installer can't host it). It saves a complete JIANT FM backup first. To come back later, press Install and restore that backup with the editor.</p>
+  <p data-level="advanced">To enter update mode on purpose from a running FM-1, hold <b>OCT−</b> and <b>OCT+</b> together for 5 seconds; a countdown shows from 2 s, and letting go cancels it.</p>
+
+  <h2 id="companions" data-level="core">The companion pages</h2>
+  <div class="cards" data-level="core">
+    <div class="card"><h3>Installer</h3><p>Install, update, and Return to official. When something fails it shows what to do.</p></div>
+    <div class="card"><h3>Editor</h3><p>Every parameter from the computer over USB: sounds, FM6 patches and .syx files, the sequencer, MATH formulas, projects and the complete backup.</p></div>
+    <div class="card"><h3>Studio</h3><p>Keeps backups in the browser, renames, copies, exports and imports projects, and converts projects older than V10.7.</p></div>
+    <div class="card"><h3>Emulator</h3><p>The firmware in the browser, which can also send Studio its stems and MIDI.</p></div>
+    <div class="card"><h3>Velocity view</h3><p>Each note's velocity and each key's calibration, live (it shows no presses on V10.8.45 and later).</p></div>
+    <div class="card"><h3>Manual</h3><p>The full <a href="https://juanjiant-bit.github.io/JIANT/manual/" target="_blank" rel="noopener">interactive manual</a>, in English and Spanish.</p></div>
+  </div>
+</section>
+
+<!-- ===================================================== PANEL -->
+<section class="chapter" id="panel" data-title="Panel map">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>The panel, control by control</h1>
+  <p class="lead">Click any knob, button or key. The right side explains it; the little screen shows the real JIANT FM page that control opens, where there is one. Change what the keys mean with the chips under the drawing.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>The round controls on top are <b>encoders</b>: they turn forever, with no start or end, so the screen shows the value. The buttons open sections of pages, and the keys change job when you hold a button. When unsure, hold the button: a map of what each key does appears on screen.</p><p><a class="goal-link" href="#coach-sec" data-goal="lost">I'm lost: where am I?</a></p></div>
+  <div class="filterbar"><input id="panel-find" type="search" placeholder="Find a control by what it does (e.g. tempo, undo, mute)" aria-label="Find a control"></div>
+  <div class="panel-layout">
+    <div><div id="panel-explorer" class="panel-svg"></div>
+      <div class="ctxbar" id="panel-ctx" aria-label="What the keys do"><span class="small muted">The keys right now:</span></div>
+      <p class="small muted" id="panel-ctx-desc"></p></div>
+    <aside class="info card" id="panel-info" aria-live="polite"><h3>Pick a control</h3><p>Start with <b>ALGORITHM</b> (it picks the track) or <b>SELECT</b> (it walks the pages).</p></aside>
+  </div>
+
+  <h2 id="counting">The controls in one table</h2>
+  <div class="tablewrap"><table><thead><tr><th>Control</th><th>Turn or tap</th><th>Hold</th></tr></thead><tbody>
+    <tr><td>SELECT</td><td>Walks the section's pages, one a click, stopping at the first and last.</td><td>With a button held: HOME the generator, EDIT the sound dice, GLO the tempo.</td></tr>
+    <tr><td>ALGORITHM</td><td>Picks the track, T1–T6 (T1–T4 with TRACKS 4), from any page.</td><td>—</td></tr>
+    <tr><td>PRESETS</td><td>Loads the track's sounds on every page. On the SEQ pages it moves the step cursor (slowly a step, fast a bar).</td><td>EDIT held + PRESETS jumps to the next engine's first sound.</td></tr>
+    <tr><td>KNOB 1–4</td><td>The four cards on screen. When a page picks something, KNOB 1 picks it.</td><td>With a layer held, the layer's own knobs.</td></tr>
+    <tr><td>HOME</td><td>HOME's next group: ECOSYSTEM → BEING → SONG → GENERATOR.</td><td>About 0.7 s: the MENU.</td></tr>
+    <tr><td>EDIT · ENV · LFO · FX · SCL · ARP · SEQ · GLO · SAVE</td><td>From another section: the page you left there. Inside: the next group's first page.</td><td>FX, GLO, SCL, EDIT, SEQ, REC and SAVE have layers; ENV, LFO and ARP don't.</td></tr>
+    <tr><td>PLAY</td><td>Start and stop.</td><td>About 0.7 s: PANIC, every sound off.</td></tr>
+    <tr><td>REC</td><td>Arms recording on the selected track.</td><td>The REC layer; held alone and let go: UNDO.</td></tr>
+    <tr><td>OCT− / OCT+</td><td>The keyboard octave (both together: back to 0). On action pages and in questions: OCT− is back or NO, OCT+ is do it or YES.</td><td>With a note held: vibrato (OCT−) or a bend (OCT+).</td></tr>
+  </tbody></table></div>
+  <p>The <b>27 keys</b> run from F3 to G5: <b>16 white</b> and <b>11 black</b>. This guide counts them from the left, white 1–16 and black 1–11, as JIANT FM's maps do ("black keys 1–6 mute T1–T6"). They play the selected track; with a layer held they are its shortcuts; on the drum grid they are steps and lanes; on the NAME screen they type.</p>
+
+  <h2 id="universal">Six rules that work everywhere</h2>
+  <div class="cards">
+    <div class="card"><h3>1. SELECT walks the pages</h3><p>Every section's pages are one chain. SELECT goes through them a page a click and stops at both ends.</p></div>
+    <div class="card"><h3>2. The button: in, or on</h3><p>From elsewhere, a section's button brings back the page you left there. Inside, it jumps to the first page of the next group.</p></div>
+    <div class="card"><h3>3. PRESETS loads presets</h3><p>On every page it loads the track's sounds, except the SEQ pages, where it moves the step cursor.</p></div>
+    <div class="card"><h3>4. KNOB 1 picks</h3><p>A slot, an operator, a drum sound, a row: KNOB 1 picks it. The track is always ALGORITHM's.</p></div>
+    <div class="card"><h3>5. Hold = the layer</h3><p>Hold a button and the keys and knobs change job; a map shows what each key does. Let go and you're back.</p></div>
+    <div class="card"><h3>6. The screen says where</h3><p>The tabs on top are the section's groups; the footer says <b>SECTION · GROUP · page</b> and the page's number, like <b>FX · DELAY · DLY 2 7/21</b>.</p></div>
+  </div>
+
+  <h2 id="screen">Reading the screen</h2>
+  <p>Every page has the same frame. Click a part of this real EDIT page to see what it tells you; <a href="#screens">Read any screen</a> lets you point at each part of twenty pages like it.</p>
+  <div id="screen-anatomy"></div>
+  <ol class="steps" data-level="core">
+    <li><b>Header:</b> the track's circle and number, the play state, the tempo, then the sound's name (or the chord you hold, or what just happened), the CPU load and the battery.</li>
+    <li><b>Tabs:</b> the section's groups, the one you're on lit, with a dot for each of its pages.</li>
+    <li><b>Cards:</b> the four knobs, left to right: the name small, the value large, outlined in the value's colour.</li>
+    <li><b>Panel:</b> the page's picture: a creature, the piano roll or drum grid, an envelope, the mixer…</li>
+    <li><b>Footer:</b> the step bars or key hints, the breadcrumb and the page's place in its chain.</li>
+  </ol>
+  <p data-level="core">Play three or more notes on a melodic track and the header names the chord (V10.9.07). The fonts have no lower case, so <b>MIN</b> is minor, <b>MAJ</b> major seventh, <b>-</b> flat and <b>+</b> sharp; <b>C/E</b> is C with E in the bass.</p>
+  <p data-level="advanced">Holding OCT− and SAVE at power-on starts the screen once with the late-2026 PANEL look; the MENU's DISPLAY tab has the screen saver and other looks.</p>
+</section>
+
+<!-- ===================================================== SCREENS & COMBOS -->
+<section class="chapter" id="screens" data-title="Read any screen">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Read any screen</h1>
+  <p class="lead">Twenty real JIANT FM V10.9.07 screens, from HOME to the layer maps. Point at any part, or tap it on a phone: you see what it means, which control changes it (lit on the drawing and on the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button>), and the parts it goes with, outlined with dashes.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Every page has the same frame: a header, the tabs, four cards for the four knobs, the page's picture, and the footer that says where you are. Learn the frame once and every page reads the same way. Hold a button and its map covers the page; the header then names the layer, like <b>[GLO] SET</b>.</p></div>
+  <div class="lab"><div class="lab-head"><h3>Screen explainer</h3><span class="lab-tag">point or tap</span></div><div id="scr-explorer"></div></div>
+</section>
+
+<section class="chapter" id="combos" data-title="Key combos">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Key combos: what, where and when</h1>
+  <p class="lead">Every hold-and-press in JIANT FM V10.9.07, taken from its manual, its layer maps and its source. Each says where it works, what it does and when you'd want it. Point at one to light its controls.</p></div>
+  <div class="plain" data-level="novice"><b>How to read a combo</b><p>"Hold GLO → press G4" means: press GLO and keep it down, then press the G4 key, then let go of both. The first control changes what the next one does, like Shift on a computer keyboard. Some combos only work on certain pages, which is why each one names its place.</p></div>
+  <div class="lab"><div class="lab-head"><h3>Combo finder</h3><span class="lab-tag">search or filter</span></div><div id="combo-finder"></div></div>
+</section>
+
+<!-- ===================================================== QUICK START -->
+<section class="chapter" id="quickstart" data-title="First jam (guided)">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Your first jam, one press at a time</h1>
+  <p class="lead">Seven short parts take you from switching on to a saved loop: a beat, a bass line, its shape, some space, a little live playing, and keeping it. The drawing lights the control to use next, and its screen is the real JIANT FM screen after that press. Do it on your FM-1 or on the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button>.</p></div>
+  <div class="plain" data-level="novice"><b>Before you start</b><p>New to beats, bars and steps? Spend five minutes on <a href="#rhythm">beats, bars and steps</a> first; the tour will make much more sense.</p><p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a><a class="goal-link" href="#coach-sec" data-goal="sound">Hear a sound and pick one I like</a></p></div>
+  <div class="tour">
+    <div><div class="tour-steps" id="tour-steps" aria-label="Tour steps"></div><div id="tour-panel" class="panel-svg"></div></div>
+    <div class="tour-card card" id="tour-card" aria-live="polite"></div>
+  </div>
+  <div class="callout tip"><b>Lost?</b><p>Hold <b>GLO</b> and press <b>G4</b> to undo the last big change (again to redo). Hold <b>PLAY</b> for a moment to stop every sound at once.</p></div>
+</section>
+
+<!-- ===================================================== ADVANCED JAM -->
+<section class="chapter" id="idm-jam" data-title="Advanced jam: euclidean techno">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>Advanced jam: euclidean techno with a melody that writes itself</h1>
+  <p class="lead">Seven parts take you from an empty project to a short song: a tempo and a key, drums from the EUCLID page, an FM6 bass, a melody whose steps change every pass, slow movement, live tricks, and two parts chained in ARRANGE. Every step says what to press, what it means in plain words, and what is going on for people who know synths. The screen is the real JIANT FM screen after each press. Follow along on your FM-1 or on the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button>.</p></div>
+  <div class="plain" data-level="novice"><b>Before you start</b><p>Do the <a href="#quickstart">first jam</a> first, so turning knobs and walking pages feels normal. The steps start from the sounds JIANT FM has at power-on (T1 DRUM-X, T2 ANALOG, T3 PHASE, T4 FM6).</p><p>Each step has two boxes. <b>In plain words</b> explains it simply. <b>For advanced users</b> says what's happening under the hood. Read whichever helps; you can do every step with the first one alone.</p></div>
+  <div class="tour">
+    <div><div class="tour-steps" id="idm-steps" aria-label="Advanced jam parts"></div><div id="idm-panel" class="panel-svg"></div></div>
+    <div class="tour-card card" id="idm-card" aria-live="polite"></div>
+  </div>
+  <div class="callout tip"><b>Lost?</b><p>Hold <b>GLO</b> and press <b>G4</b> to undo the last big change, and do it again to redo. On the SEQ pages, hold <b>SEQ</b> and press <b>F♯5</b> to undo the last step edit. A screen that doesn't match the picture usually means a knob went one click too far: turn it back.</p></div>
+</section>
+
+<!-- ===================================================== CONCEPTS -->
+<section class="chapter" id="concepts" data-title="How JIANT FM thinks">
+  <div class="chapter-head"><div class="kicker">Start</div><h1>How JIANT FM thinks</h1>
+  <p class="lead">One picture explains most of JIANT FM: a project is a song, it has four parts A–D, each part holds every track's sound and sequence, and a sequence is a row of up to 64 steps.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Think of a band of up to six players (tracks). Each player has a sound (the engine and its preset) and a riff (the sequence). A part is one moment of the song: everyone's sounds and riffs, frozen. You make four parts, A to D, then put them in order in ARRANGE, and that is the song.</p><p><a class="goal-link" href="#coach-sec" data-goal="save">Save my loop as a part</a><a class="goal-link" href="#coach-sec" data-goal="song">Chain parts into a song</a></p></div>
+  <div class="lab"><div class="lab-head"><h3>From project to step</h3><span class="lab-tag">diagram</span></div><div id="lab-hier"></div></div>
+
+  <h2 id="words">The words, in one line each</h2>
+  <div class="tablewrap"><table><thead><tr><th>Word</th><th>What it is</th></tr></thead><tbody>
+    <tr><td>Track (T1–T6)</td><td>One player: an engine with its sound, its sequence, its effects and its mix. ALGORITHM picks it. With TRACKS 4 (the default) T5 and T6 sleep.</td></tr>
+    <tr><td>Engine</td><td>The kind of sound-maker on a track. Any engine can go on any track.</td></tr>
+    <tr><td>Preset</td><td>A ready-made sound. PRESETS runs through one list over every engine, then your 32 user presets.</td></tr>
+    <tr><td>Sequence A–D</td><td>A track's pattern, up to 64 steps. Each track has one in each part; SEQ › STEP's KNOB 1 and HOME › JAM switch them.</td></tr>
+    <tr><td>Step</td><td>One slot of the sequence: up to four notes (or drum hits), a velocity, a length, locks and up to two step FX.</td></tr>
+    <tr><td>Part (section) A–D</td><td>A full snapshot of the music: every track's sound, steps and automation, the kit, the macros, the tempo and global effects.</td></tr>
+    <tr><td>Project</td><td>A song: four parts, an arrangement and a JAM take. There are six.</td></tr>
+    <tr><td>Arrangement</td><td>Up to 16 rows, each a part played for 1–64 bars, maybe with a scene, then an END rule.</td></tr>
+    <tr><td>Scene</td><td>Stored on a row: the mutes, the macros and held punch-in effects that row starts with.</td></tr>
+    <tr><td>Layer</td><td>What the keys and knobs do while you hold a button. Its map shows on screen.</td></tr>
+    <tr><td>Section · group · page</td><td>A button's pages (a section), in groups (the tabs), walked by SELECT.</td></tr>
+    <tr><td>Macro M1–M4</td><td>Four values, each moving whatever you route to it. On HOME › MACROS, FX › PUNCH IN and (M2–M4) the FX layer's knobs.</td></tr>
+  </tbody></table></div>
+
+  <h2 id="home-pages" data-level="core">HOME: the ecosystem</h2>
+  <p data-level="core">HOME is more than a start page. <b>ECOSYSTEM</b> shows the tracks as creatures that swell with their sound and shut their eyes on a hit; its four knobs are the selected track's four most useful engine controls. <b>LIFE</b> makes the tracks move each other: FILTER, TIMBRE, STEREO and FX say how much each track's neighbours push that part of its sound (0 is off, past 80 each sweeps its whole range). <b>MACROS</b> has M1–M4. <b>BEING</b> shows the selected track's creature large; <b>VISUAL</b> fills the screen with a picture of the music. Then come the song pages (<b>JAM · TAKE · ARRANGE</b>) and the <b>GENERATOR</b>.</p>
+  <p data-level="advanced">LIFE costs two or three more points of CPU. Every four bars it changes who moves whom, and each track remembers about three bars of its neighbours.</p>
+</section>
+
+<!-- ===================================================== SEQUENCER -->
+<section class="chapter" id="seq" data-title="The sequencer">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>The sequencer</h1>
+  <p class="lead">Each track has its own pattern of up to 64 steps, with its own length, step size, swing and gate, so patterns of different lengths turn against each other. Everything lives on the SEQ pages.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>The sequencer is the part that plays your notes back in time, over and over. On the FM-1 you can tap notes into steps one at a time, record them while the music plays, or let EUCLID or the generator write them.</p><p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a><a class="goal-link" href="#coach-sec" data-goal="record">Record what I play</a><a class="goal-link" href="#coach-sec" data-goal="euclid">Let EUCLID write a rhythm</a></p></div>
+
+  <h2 id="seq-chain">The SEQ chain</h2>
+  <p>SEQ's pages are one chain in eight groups; the tabs read <b>STEP · PAT · EUCL · HEAD · SFX · AUTO · GEN · CLAY</b>, and the footer says something like <b>SEQ · PATTERN · LENGTH 3/17</b>.</p>
+  <div class="tablewrap"><table><thead><tr><th>Group</th><th>Pages</th><th>What they do</th></tr></thead><tbody>
+    <tr><td>STEP</td><td>STEP · NOTE</td><td>STEP is the piano roll (on a DRUM track, the grid); KNOB 1 picks the track's sequence A–D. NOTE edits the cursor step: FOCUS, PITCH, MOVE and MICRO.</td></tr>
+    <tr><td>PATTERN</td><td>LENGTH · RHYTHM · TRACK</td><td>LEN (1–64), DIV, SWING, GATE; SPAN and FIT; PITCH, CHANCE, HUMAN and REC GRID.</td></tr>
+    <tr><td>EUCLID</td><td>EUCLID · MODES (MELODY)</td><td>Writes the pattern as an even rhythm; MODES adds accents, ghosts and ratchets, MELODY a contour and motif.</td></tr>
+    <tr><td>PLAYHEADS</td><td>PLAYHEADS</td><td>Extra playheads over the same pattern at their own rate, direction and interval.</td></tr>
+    <tr><td>STEP FX</td><td>STEP FX · STEP FX 2</td><td>The step's two actions; the black keys bend the sequence live.</td></tr>
+    <tr><td>AUTO</td><td>AUTOMATION · AUTO LIST · LYRIC STEP</td><td>Recorded knob moves and locks; LYRIC STEP only on a VOICE track.</td></tr>
+    <tr><td>TRACK GEN</td><td>TRACK GEN</td><td>The generator for this track alone: GENRE, SEED, ROLE, ENERGY; OCT+ makes it.</td></tr>
+    <tr><td>DRONE CLAY</td><td>four CLAY pages</td><td>A slowly shaped drone; see the official manual.</td></tr>
+  </tbody></table></div>
+  <figure class="real-screen"><img src="assets/screens/x-roll.png" alt="The real JIANT FM SEQ STEP page: the piano roll with the cursor and the playhead" loading="lazy" width="480"></figure>
+
+  <h2 id="writing">Writing steps</h2>
+  <ol class="steps">
+    <li>Pick the track with <b>ALGORITHM</b> and press <b>SEQ</b>: you're on STEP, the piano roll.</li>
+    <li><b>Stopped</b>, press <b>REC</b>: the screen says KEYS WRITE STEPS. Play a note or a chord: it goes into the cursor step, and when you let go the cursor moves on.</li>
+    <li>While the keys are held, turn <b>KNOB 1</b> (or SELECT) to make the note last that many steps, 1–16.</li>
+    <li>Not armed, move the cursor with <b>PRESETS</b> (slowly a step, fast a bar) or the step keys.</li>
+    <li>On a written note, <b>KNOB 3 TIME</b> makes it longer or shorter; turned down to REST it clears the step. <b>KNOB 4 VEL</b> sets its velocity 1–127, and past 127: ACC, SLD, A+S.</li>
+  </ol>
+  <p data-level="core">On a <b>DRUM-X</b> track STEP is a grid: the white keys are the 16 steps of the page, black keys 1–8 pick the lane (and play it), black key 9 held is ACC, and black keys 10 / 11 page down and up when LEN is over 16. A step holds up to four notes. Hold ARP while holding a chord in step recording and the chord is written as an arpeggio.</p>
+
+  <h2 id="live-rec" data-level="core">Recording live</h2>
+  <p data-level="core">Press <b>REC</b> anywhere else (or on STEP while playing): the track is armed. PLAY starts the transport, with a count-in if MENU › AUDIO › COUNT-IN is on. What you play is quantized to the steps and overdubbed; knob moves become automation. REC GRID (SEQ › TRACK) sets how hard the notes snap: 100 % by default, 0 % keeps your timing. MENU › AUDIO has CLICK and CLICK LEVEL.</p>
+
+  <h2 id="length">LENGTH: length, step size, swing, gate</h2>
+  <p>LEN is the pattern's length (1–64 steps), DIV what a step is worth, SWING pushes the second step of each pair late, and GATE is how long each note plays (100 % by default: notes fill their step).</p>
+  <div class="lab" data-level="core"><div class="lab-head"><h3>Swing lab</h3><span class="lab-tag">JIANT FM's own rule</span></div><div id="lab-swing"></div></div>
+
+  <h2 id="euclid">EUCLID</h2>
+  <p>EUCLID spreads a number of hits as evenly as possible over a number of steps. Three hits over eight steps is the tresillo; five over eight a cinquillo. On a kit, KNOB 4 LANE starts on ALL, and KNOB 1 DENSITY (1–8) writes the whole kit; turn LANE to one sound (BD SD CP CH OH TM RS CB) to set it alone. On a melodic track KNOB 1 is HITS and KNOB 4 ROLE: MELODY, CHORDS, BASS or ARP.</p>
+  <div class="lab"><div class="lab-head"><h3>EUCLID lab</h3><span class="lab-tag">JIANT FM's own rule</span></div><div id="lab-euclid"></div></div>
+  <p data-level="core">On EUCLID, <b>OCT+</b> mutates the pattern now and <b>OCT−</b> goes back to what the knobs dialled. On MODES, OCT+ makes a new variation and OCT− goes back one. Undo with <b>GLO + G4</b>. EUCLID is blocked while a song plays.</p>
+
+  <h2 id="playheads" data-level="advanced">PLAYHEADS</h2>
+  <p data-level="advanced">Extra playheads read the same pattern at their own RATE, direction (DIR) and interval (INTVL): canons and counter-melodies from one sequence. The roll draws them as lines while they play.</p>
+
+  <h2 id="seqedit" data-level="core">SEQ EDIT and copy-paste</h2>
+  <p data-level="core">Hold <b>SEQ</b> on any SEQ page and the screen becomes <b>[SEQ] EDIT</b>: its keys work on the selected steps, or the whole track with none selected (F3 CLEAR, F4 CLR AUTO, G5 CLR STEP and more, named on its map). Hold two or more step keys to select a range.</p>
+  <ul data-level="core">
+    <li><b>Copy a step:</b> hold its key and turn SELECT. A range: hold its first and last keys and turn SELECT. The bar: keys 1 and 16.</li>
+    <li><b>Paste:</b> hold a step key and tap REC; the clipboard lands from that step on.</li>
+    <li><b>Clear some steps:</b> hold their keys and press EDIT.</li>
+    <li><b>Undo a step edit:</b> SEQ held + F♯5, or GLO + G4.</li>
+  </ul>
+
+  <h2 id="locks" data-level="core">Parameter locks and automation</h2>
+  <p data-level="core">On STEP, hold a step and turn a knob: that step gets its own value of the parameter that knob edits on the sound page you visited last. Tap EDIT while holding the step to clear its locks. Locks and automation share 64 records per section (all tracks together); recorded curves are thinned so more fits, and AUTO LIST shows each record.</p>
+
+  <h2 id="clearing" data-level="core">Clearing</h2>
+  <div class="tablewrap" data-level="core"><table><thead><tr><th>To clear</th><th>Do</th></tr></thead><tbody>
+    <tr><td>The selected track's steps and automation</td><td>REC held + F3</td></tr>
+    <tr><td>The selected track's steps (or the selected ones)</td><td>SEQ held, then F3 CLEAR</td></tr>
+    <tr><td>All six tracks' steps, automation and the punch-in lane</td><td>SEQ held + REC, then OCT+</td></tr>
+    <tr><td>Some steps</td><td>Their step keys held + EDIT</td></tr>
+    <tr><td>Only the track's automation</td><td>SEQ held, then F4 CLR AUTO</td></tr>
+    <tr><td>Everything (a new project)</td><td>SAVE › TOOLS › NEW PROJECT</td></tr>
+  </tbody></table></div>
+  <p data-level="core"><b>RESYNC</b>: SEQ held + PLAY while playing starts every track from its first step on the next bar.</p>
+</section>
+
+<!-- ===================================================== STEP FX -->
+<section class="chapter" id="stepfx-sec" data-title="Step FX and conditions">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Step FX and conditions</h1>
+  <p class="lead">Any step can carry up to two actions, C1 on STEP FX and C2 on STEP FX 2: an arpeggio, a ratchet, a transposition, a mute on some passes. Each acts over a LENGTH of steps, on the passes its CONDITION picks.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>A step FX is a little instruction stuck on a step: "repeat this note four times", "play an octave up every other time", "only play on the fourth time round". Patterns that change by themselves come from these.</p></div>
+  <ol class="steps">
+    <li>Pick the step on the roll (PRESETS or a step key), then turn SELECT to <b>STEP FX</b>.</li>
+    <li><b>KNOB 1 ACTION</b>, <b>KNOB 2 LENGTH</b> (1–32 steps), <b>KNOB 3 CONDITION</b>, <b>KNOB 4 VALUE</b>.</li>
+    <li>The roll marks the step on top (violet pitch, orange time, grey flow, white sound) and draws a line over the steps its LENGTH covers.</li>
+  </ol>
+  <div class="filterbar"><input id="stepfx-filter" type="search" placeholder="Filter actions (e.g. octave, repeat, mute)" aria-label="Filter step FX actions"></div>
+  <div id="stepfx-table"></div>
+  <h2 id="conditions">Conditions</h2>
+  <p>Passes are counted per track, per lap of its pattern.</p>
+  <div id="cond-table"></div>
+  <div class="callout tip" data-level="core"><b>MONO or POLY</b><p>Set C2's condition to <b>ELSE</b> and the step is MONO: C1 acts when its condition holds, otherwise C2. Any other condition on C2 is POLY: both act, C1 first and C2 over the result. The card's label shows MONO or POLY.</p></div>
+  <div class="callout note" data-level="advanced"><b>A 16-bar melody from four notes</b><p>Four notes on steps 1, 5, 9 and 13, each with C1 MUTE at !1:4, !2:4, !3:4 and !4:4 (one note a bar), and on step 1 a C2 TRANS +1 with RANGE 4 at 1:4, LENGTH 16: every bar is different for 16 bars, then it starts again. This is the manual's own example.</p></div>
+  <h2 id="live-seq" data-level="core">Bending the sequence live</h2>
+  <p data-level="core">On STEP FX the black keys 1–9 change how the sequencer walks the selected track, never the steps: RATE ×2, ×3/2 and ×2/3, REVERSE, PING-PONG, RANDOM and THIN while held, and GIRO − / + to move the playhead a step. The held ones come in on the next 1/16, and when you let go the track lands where it would have been. Nothing is saved.</p>
+</section>
+
+<!-- ===================================================== HARMONY -->
+<section class="chapter" id="harmony" data-title="Scales and chords">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>Scales and chords</h1>
+  <p class="lead">One scale holds the whole song. Set it on SCL, and the keys can snap to it, every chord stays in it, and EUCLID, the generator and the RESO reverb follow it.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Pick a key and a scale once, and you can't play a wrong note. With CHORD on, one key plays a whole chord that fits.</p><p><a class="goal-link" href="#coach-sec" data-goal="scale">Play only notes that fit</a><a class="goal-link" href="#coach-sec" data-goal="chords">Play chords with one finger</a></p></div>
+  <h2 id="scale">The scale</h2>
+  <p><b>ROOT, SCALE and QUANT are global</b>: whatever track you set them on, every melodic track follows; drum tracks have none. Hold <b>SCL</b> and press any key to set the ROOT to its note. A section keeps its own key, so a song can change key from one part to the next.</p>
+  <div class="chips" id="scale-list"></div>
+  <div class="tablewrap"><table><thead><tr><th>QUANT</th><th>What the keys do</th></tr></thead><tbody>
+    <tr><td>OFF</td><td>Every key plays its own note.</td></tr>
+    <tr><td>SNAP</td><td>Keys outside the scale snap to a scale note.</td></tr>
+    <tr><td>WHITE</td><td>The white keys walk the scale's degrees from the root; the black keys are silent.</td></tr>
+    <tr><td>SEQ</td><td>As SNAP, and the sequencer's notes snap too as they play.</td></tr>
+  </tbody></table></div>
+  <div class="lab"><div class="lab-head"><h3>Scale lab: where each key lands</h3><span class="lab-tag">JIANT FM's own rule</span></div><div id="lab-quant"></div></div>
+  <p data-level="core"><b>SCL › ALL TR</b> (KNOB 4) moves every sequence up or down the scale, ±14 degrees, on every track at once. If your notes sound higher or lower than the roll shows, look here: the roll says ALL TR and its value when it isn't 0.</p>
+  <h2 id="chords">CHORD</h2>
+  <p>SCL › CHORD makes each key play a chord. The in-key chords (TRIAD, 7TH, ADD9, SUS2, SUS4) are built on the key's degree, so every chord fits; the shapes (MAJ, MIN, 7, MAJ7, MIN7, POWER) are the same on any key.</p>
+  <div class="chips" id="chord-list"></div>
+  <ul data-level="core">
+    <li><b>VOICING:</b> CLOSE (root position), LEAD (each chord takes the inversion nearest the last), OPEN (the second note an octave up), +BASS (the root an octave down added).</li>
+    <li><b>STRUM:</b> 0 plays all notes together; higher values bring them in low to high, like a harp, up to about 63 ms apart.</li>
+    <li>The chord records into the step, live and in step recording, and the ARP arpeggiates it. MONO, LEGATO, UNISON and drum tracks play the root alone.</li>
+  </ul>
+</section>
+
+<!-- ===================================================== ARP -->
+<section class="chapter" id="arp" data-title="The arpeggiator">
+  <div class="chapter-head"><div class="kicker">Making patterns</div><h1>The arpeggiator</h1>
+  <p class="lead">Hold a chord and the ARP plays its notes one after another. In JIANT FM it plays them on a euclidean rhythm, and each hit can move the sound too.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>An arpeggio is a chord played one note at a time. Turn the ARP on, hold a few keys, and you get a running pattern that stays in time with the beat. Tap ARP twice to latch it, so it keeps going when you let go.</p><p><a class="goal-link" href="#coach-sec" data-goal="arp">Make an arpeggio</a></p></div>
+  <div class="tablewrap"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>ARP</td><td>MODE</td><td>HITS</td><td>STEPS</td><td>OCT (1–4, UP, DN or CTR)</td></tr>
+    <tr><td>MOD</td><td>RATE</td><td>GATE</td><td>DEST</td><td>AMT (−100 … +100)</td></tr>
+    <tr><td>OCT+ held</td><td>ROT (turns the rhythm)</td><td>SRC (what drives MOD)</td><td>E2 (a second rhythm)</td><td>SWING</td></tr>
+  </tbody></table></div>
+  <figure class="real-screen"><img src="assets/screens/x-arp.png" alt="The real JIANT FM ARP page" loading="lazy" width="480"></figure>
+  <p>HITS hits are spread over STEPS steps, as in EUCLID. The MOD page's DEST is what each hit moves: TIMB, DEC, PAN, CUT, VEL, GATE, RATCH, OCT, or the pairs TD, TP, DP, TDP.</p>
+  <h2 id="arp-modes">The modes</h2>
+  <div class="chips" id="arp-list"></div>
+  <p data-level="core"><b>TRNS</b> doesn't play notes: the keys (and incoming MIDI) transpose the track's sequence by their distance from C4. With MODE OFF, HOLD ON keeps the notes sounding after you let go. While the transport plays, an arpeggio's first step lands on its RATE's grid, so it stays in time.</p>
+</section>
+
+<!-- ===================================================== ENGINES -->
+<section class="chapter" id="engines" data-title="The engines">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>The engines</h1>
+  <p class="lead">Thirteen engines, all synthesis and no samples. Any engine can go on any track: PRESETS runs through one list over every engine, starting with DRUM-X, ANALOG, PHASE, FM6, VOICE and ANIMAL.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>An engine is the kind of instrument on a track. PRESETS picks a sound and with it the engine. EDIT opens that engine's own pages; every engine also has FILTER, VOICE and PLAY pages that work the same way.</p><p><a class="goal-link" href="#coach-sec" data-goal="engine">Change a track's instrument</a><a class="goal-link" href="#coach-sec" data-goal="dice">Get a surprise sound</a></p></div>
+  <div class="filterbar" id="engine-filter" role="group" aria-label="Show engines">
+    <button class="chip on" data-fam="all">All</button><button class="chip" data-fam="synth">Synths</button><button class="chip" data-fam="drums">Drums</button><button class="chip" data-fam="external">Outside sound</button>
+  </div>
+  <div class="tabs" id="engine-tabs" role="tablist"></div>
+  <div class="card" id="engine-view" aria-live="polite"></div>
+  <h2 id="fm-lab" data-level="core">Hear FM and analog</h2>
+  <div class="grid2" data-level="core">
+    <div class="lab"><div class="lab-head"><h3>FM: ratio and feedback</h3><span class="lab-tag">browser model</span></div><div id="lab-fm"></div></div>
+    <div class="lab"><div class="lab-head"><h3>Analog: two detuned saws</h3><span class="lab-tag">browser model</span></div><div id="lab-analog"></div></div>
+  </div>
+  <p class="small muted" data-level="core">These labs are small models in your browser to hear the idea, not JIANT FM's own engines <span class="badge unverified">model</span>. For the real sound, open the <button class="btn small-btn" data-emu-open>🎹 Live FM-1</button>.</p>
+  <h2 id="every-engine" data-level="core">Pages every engine has</h2>
+  <div class="cards" data-level="core">
+    <div class="card"><h3>FILTER</h3><p>TYPE LP, HP, BP, COMB or COMB−; CUT; RES; KNOB 4 is ANALOG's DRIVE or the track's DIST. Hold OCT+ and turn KNOB 2 for KEY TRK: OFF, 50, 100 or NOTE.</p></div>
+    <div class="card"><h3>VOICE</h3><p>POLY, MONO, LEG (legato) or UNI (unison); GLIDE and how it's measured; note priority LAST, LOW or HIGH.</p></div>
+    <div class="card"><h3>Sound dice</h3><p>Hold EDIT and turn SELECT: a random preset of the engine with every parameter nudged. OCT+ keeps it, OCT− brings your sound back.</p></div>
+    <div class="card"><h3>MOMENTARY</h3><p>Hold EDIT and turn a knob on any page: the change is live, and when you let go of EDIT every value glides back. A safe way to perform big moves.</p></div>
+  </div>
+  <p data-level="core">The EDIT layer (EDIT held) has <b>F3 INIT</b>, the engine's own plain sound, and <b>G3 RECALL</b>, the sound as the current part stored it; both ask first and leave the steps alone. Switching engine fades the old one out and the held notes carry on in the new one.</p>
+</section>
+
+<!-- ===================================================== DRUMS -->
+<section class="chapter" id="drums" data-title="DRUM-X">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>DRUM-X</h1>
+  <p class="lead">DRUM-X is a synthesized kit of eight sounds, BD SD CP CH OH TM RS CB, made in real time. Every sound has two sides, A and B, and MORPH moves the whole kit between them.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>DRUM-X is the drum machine. Pick one of its eleven kits with PRESETS, write a beat on the grid, and turn MORPH to change the whole kit's character while it plays.</p><p><a class="goal-link" href="#coach-sec" data-goal="beat">Make a drum beat</a></p></div>
+  <h2 id="kits">The eleven kits</h2>
+  <div class="cards" id="kits-cards"></div>
+  <h2 id="kit-pages" data-level="core">The pages</h2>
+  <p data-level="core">The pages go from the whole kit to one sound, then volumes and stereo. <b>KIT</b>: MORPH, TUNE, TONE, DECAY. <b>KIT 2</b>: NOISE, FM ENV, FOLD, DRIVE. <b>KIT 3</b>: BP, FEEDBK, HANDS (more people clapping) and GLUE (a bus compressor). Then the SOUND pages edit one sound at a time.</p>
+  <figure class="real-screen" data-level="core"><img src="assets/screens/x-drum.png" alt="The real JIANT FM DRUM-X grid" loading="lazy" width="480"></figure>
+  <h2 id="drum-keys" data-level="core">The kit on the keys</h2>
+  <div id="drumoct-table" data-level="core"></div>
+  <div id="hits-table" data-level="advanced"></div>
+  <h2 id="drum-mutes" data-level="core">Grid and mutes</h2>
+  <ul data-level="core">
+    <li>On SEQ › STEP the white keys are steps and black keys 1–8 pick (and play) the lane; black key 9 held turns the white keys into accents.</li>
+    <li>EDIT held: black keys 1–8 mute each DRUM-X sound.</li>
+    <li>GLO held: black keys 7–10 mute the groups KICK, SNARE, HAT and PERC.</li>
+    <li>On EUCLID, LANE ALL with DENSITY writes a whole kit.</li>
+  </ul>
+</section>
+
+<!-- ===================================================== SHAPING -->
+<section class="chapter" id="shaping" data-title="Envelopes, LFO, MOD">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>Envelopes, LFO and the MOD matrix</h1>
+  <p class="lead">ENV shapes each note over time, the LFO moves things in cycles, MOD SEQ steps through values, and the MOD matrix routes any of them, or the macros, to almost any parameter.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>ENV decides whether a note starts with a click or fades in, and whether it stops at once or rings on. The LFO is a hand that keeps turning a knob for you: a wobble, a slow sweep. See <a href="#env-basics">envelopes</a> and <a href="#lfo-basics">LFOs</a> in the basics.</p><p><a class="goal-link" href="#coach-sec" data-goal="envelope">Make it short or long</a><a class="goal-link" href="#coach-sec" data-goal="wobble">Make it wobble</a><a class="goal-link" href="#coach-sec" data-goal="brightness">Make it brighter or darker</a></p></div>
+  <div class="tablewrap"><table><thead><tr><th>Page</th><th>Knobs</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>ENV</td><td>ATK · DEC · SUS · REL</td><td>The track's amp envelope.</td></tr>
+    <tr><td>ENV DEST</td><td>FILTER · PITCH · SHAPE · LOOP</td><td>How much the envelope moves the filter, pitch and shape; LOOP ON cycles it while a note is held.</td></tr>
+    <tr><td>ENV 2</td><td>ATK · DEC · SUS · REL</td><td>A second envelope that only goes where the MOD matrix sends it (SRC ENV2).</td></tr>
+    <tr><td>LFO</td><td>RATE · WAVE · MODE · FADE</td><td>WAVE SIN, TRI, SAW, SQR, S&amp;H, DRIFT. RATE turned left past the slowest goes in time, from 16 bars to 1/32. MODE TRIG restarts it on each new phrase; FREE lets it run.</td></tr>
+    <tr><td>LFO DEST</td><td>PITCH · FILTER · SHAPE · AMP</td><td>Vibrato, filter sweeps, shape and tremolo.</td></tr>
+    <tr><td>MOD</td><td>SLOT · SRC · DEST · AMT</td><td>Four slots per track; AMT −200 … +198 %.</td></tr>
+    <tr><td>MOD SEQ</td><td>STEP · LEVEL · LEN · SLEW</td><td>A 16-step modulation sequence, the source STEP.</td></tr>
+  </tbody></table></div>
+  <figure class="real-screen"><img src="assets/screens/x-env.png" alt="The real JIANT FM ENV page with its envelope drawing" loading="lazy" width="480"></figure>
+  <h2 id="mod-sources" data-level="core">Sources and destinations</h2>
+  <div class="chips" id="modsrc-list" data-level="core"></div>
+  <p data-level="core">Destinations: PITCH, CUT, SHP, AMP, PAN, DIST, the three sends, the LFO's RATE, VIB, E1–E8 (the engine's own EDIT knobs, shown by name), the master's CLIP and PNCH, and the shared delay, reverb and chorus. A STEP source on D.TIM sequences the delay time.</p>
+  <h2 id="macros" data-level="core">Macros M1–M4</h2>
+  <p data-level="core">Each macro moves whatever MOD slots use it as their source (SRC M1–M4). Turn them on <b>HOME › MACROS</b> or <b>FX › PUNCH IN</b>; with FX held, KNOB 2–4 are M2–M4 (KNOB 1 is the DJ FILTER there). Macro values are saved with each part, and power-on gives every track without routes two random ones, never to PITCH.</p>
+  <div class="callout warn" data-level="core"><b>Older instructions</b><p>Parts of the manual still say "hold LFO for the macros" or "[LFO] LATCH, press LFO". The LFO layer went in V10.7.66; in V10.9.07 the macros live on the pages above <span class="badge unverified">manual out of date</span>.</p></div>
+  <p data-level="advanced"><b>RAMP</b> as a source: a step FX RAMP on a step with no parameter lock becomes a modulation source that rises 0 → 1 along its curve over its LENGTH. Route it on LFO › MOD (SRC RAMP) to sweep a filter, a send or the delay time.</p>
+</section>
+
+<!-- ===================================================== FX -->
+<section class="chapter" id="fx" data-title="Effects">
+  <div class="chapter-head"><div class="kicker">Sound</div><h1>Effects</h1>
+  <p class="lead">FX is one chain of 21 pages in eight groups: <b>TRK · BUS · DLY · REV · CHO · SLC · PCH · MST</b>. Each track has its own distortion, auto-pan and OTT, and sends to the shared delay, reverb, chorus and slicer; the master ends the chain.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Turn up a track's REV or DLY send on FX › SENDS and it sits in the shared room or echo. The master pages work on the whole mix. See <a href="#fx-words">what effects do</a> in the basics.</p><p><a class="goal-link" href="#coach-sec" data-goal="space">Add echo and space</a><a class="goal-link" href="#coach-sec" data-goal="livefx">Throw in a live effect</a></p></div>
+  <p class="small muted">SELECT walks every page: SENDS → DIST → AUTO PAN → OTT → BUSES → DLY → DLY 2 → DLY 3 → REVERB → REVERB 2 → GATE → CHORUS → SLICER → SL BUS → SL BUS 2 → SL PITCH → PUNCH IN → MACROS → MASTER → TAPE → EQ. An FX tap jumps to the next group.</p>
+  <div class="filterbar" id="fx-filter" role="group" aria-label="Show effects">
+    <button class="chip on" data-g="all">All</button><button class="chip" data-g="track">Per track</button><button class="chip" data-g="space">Space</button><button class="chip" data-g="rhythm">Rhythm</button><button class="chip" data-g="master">Master</button>
+  </div>
+  <div class="cards" id="fx-cards"></div>
+  <figure class="real-screen"><img src="assets/screens/x-fx.png" alt="The real JIANT FM FX page" loading="lazy" width="480"></figure>
+  <h2 id="reverbs" data-level="core">Reverb models</h2>
+  <div class="chips" id="reverb-list" data-level="core"></div>
+  <h2 id="dist" data-level="core">Distortion types</h2>
+  <div class="chips" id="dist-list" data-level="core"></div>
+  <h2 id="ott" data-level="core">OTT</h2>
+  <p data-level="core">A two-band compressor on each track (FX › TRACK's fourth page): it brings the quiet parts up and squeezes the loud parts down, then drives them into a soft clip. DEPTH 0 is off and costs nothing; 30–60 is musical, 80–100 brutal, and 85–100 is the extreme zone for squashed basses.</p>
+  <h2 id="djfilter" data-level="core">DJ FILTER</h2>
+  <p data-level="core">One knob on the whole mix: centre is off and out of the chain, left a low-pass sweeping down, right a high-pass. Turn it with <b>FX held + KNOB 1</b>, or on GLO › MIXER's KNOB 4 after a tap of OCT+ (the card then reads DJ FILT instead of BPM).</p>
+</section>
+
+<!-- ===================================================== SONG -->
+<section class="chapter" id="song" data-title="Parts, songs and GEN">
+  <div class="chapter-head"><div class="kicker">Song &amp; stage</div><h1>Parts, songs and the generator</h1>
+  <p class="lead">A project has four parts, A–D. Save the music into them while it plays, then put them in order on ARRANGE, play them by hand on JAM, or let the generator write a whole song.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Make a loop, keep it as part A. Change it, keep it as part B. Then tell the FM-1 "8 bars of A, 8 of B, 8 of A again", and that's a song.</p><p><a class="goal-link" href="#coach-sec" data-goal="save">Save my loop as a part</a><a class="goal-link" href="#coach-sec" data-goal="song">Chain parts into a song</a><a class="goal-link" href="#coach-sec" data-goal="gen">Let it write a song</a></p></div>
+  <h2 id="parts">The SAVE layer: parts while you play</h2>
+  <div class="tablewrap"><table><thead><tr><th>Hold SAVE and press</th><th>What happens</th></tr></thead><tbody>
+    <tr><td>C4 · D4 · E4 · F4</td><td>Save the music now into part A · B · C · D (SAVED A). Works while playing.</td></tr>
+    <tr><td>F3 · G3 · A3 · B3</td><td>Play part A–D: on the next bar while playing, at once when stopped. Two or more in one hold make a quick chain.</td></tr>
+    <tr><td>OCT+ / OCT−</td><td>Save into the part playing / recall it as stored.</td></tr>
+    <tr><td>D5</td><td>PART or SONG: in SONG mode, PLAY from any page plays the arrangement.</td></tr>
+    <tr><td>E5</td><td>Record the JAM take.</td></tr>
+    <tr><td>G5</td><td>Jump to ARRANGE.</td></tr>
+    <tr><td>C5</td><td>NAME the part, preset or project.</td></tr>
+    <tr><td>KNOB 1</td><td>Pick another project; it opens with its part A when you let go (stopped only, and UNDO can't bring back the music you had).</td></tr>
+  </tbody></table></div>
+  <figure class="real-screen"><img src="assets/screens/x-savemap.png" alt="The real JIANT FM SAVE layer map" loading="lazy" width="480"></figure>
+
+  <h2 id="arrange">ARRANGE</h2>
+  <ol class="steps">
+    <li>Stop, tap <b>HOME</b> until the SONG tab and turn SELECT to <b>ARRANGE</b> (or SAVE + G5). With no rows it says NO ROWS.</li>
+    <li><b>OCT+</b> adds a row after the one picked, a copy of it. <b>KNOB 1</b> picks the row, <b>KNOB 2</b> its part A–D, <b>KNOB 3</b> its bars (1–64). Up to 16 rows.</li>
+    <li>Turn KNOB 1 past the last row to <b>END</b>: KNOB 2 picks STOP, ×2–×8 or REPEAT.</li>
+    <li>A <b>scene</b>: set the mutes and macros you want, pick the row, turn <b>KNOB 4</b> right (SCENE STORED).</li>
+    <li>Press <b>PLAY</b> on ARRANGE: the song plays from the top. When it ends, the music you had comes back.</li>
+  </ol>
+  <figure class="real-screen"><img src="assets/screens/x-song.png" alt="The real JIANT FM ARRANGE page: the song as a score" loading="lazy" width="480"></figure>
+  <p data-level="core">To delete a row, stopped, pick it and press OCT−, then OCT+ (it can't be undone). A row on an empty part won't start (PART EMPTY). While a song plays, step editing, the generator and EUCLID are blocked (SONG PLAYS: STOP IT TO EDIT). A sound you change while a song plays stays over the parts after it.</p>
+
+  <h2 id="jam" data-level="core">JAM and TAKE</h2>
+  <p data-level="core">JAM is the song played by hand. Every track has a sequence in each part A–D; on HOME › JAM you choose, track by track, which one plays. KNOB 1 is the TRACK, KNOB 2 the PART, KNOB 3 SWITCH (when a change lands: AT ONCE to BAR), KNOB 4 TAKE FREE or LOCK; OCT+ sends it. Record your changes as the project's JAM take (SAVE + E5), and edit them on TAKE.</p>
+
+  <h2 id="gen">GEN: the song generator</h2>
+  <p>Hold <b>HOME</b> and turn <b>SELECT</b>, or tap HOME to the GENERATOR group. Four pages; <b>OCT+</b> makes the piece, <b>PLAY</b> plays it, and <b>GLO + G4</b> brings back what you had.</p>
+  <div class="tablewrap"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>GENERATOR 1</td><td>GENRE</td><td>SEED 0000–9999</td><td>ENERGY</td><td>FORM</td></tr>
+    <tr><td>GENERATOR 2</td><td>DRUMS</td><td>BASS</td><td>CHORDS</td><td>ARP</td></tr>
+    <tr><td>GENERATOR 3</td><td>LEAD</td><td>COMPLEX</td><td>SWING</td><td>HUMAN</td></tr>
+    <tr><td>GENERATOR 4</td><td>KEY (NEW or KEEP)</td><td>ENTRY (ALL or BUILD)</td><td>RADIO</td><td>MOOD (CALM … DANCE)</td></tr>
+  </tbody></table></div>
+  <figure class="real-screen"><img src="assets/screens/x-gen.png" alt="The real JIANT FM GENERATOR page" loading="lazy" width="480"></figure>
+  <p data-level="core">Each part on GENERATOR 2–3 is OFF, 10–100 % or AUTO (the genre's own). With <b>RADIO ON</b> the generator makes a new piece by itself on the last bar, as long as a draft it made is playing. GENRE starts on EXPLORE (no genre, every rule broken); RANDOM sometimes mixes two genres.</p>
+  <div class="filterbar" data-level="core"><input id="genre-filter" type="search" placeholder="Filter genres" aria-label="Filter genres"></div>
+  <div id="genre-table" data-level="core"></div>
+  <h2 id="dice" data-level="core">UNDO and RESOUND</h2>
+  <p data-level="core"><b>GLO held + G4</b> (or REC held alone and let go) goes back one big change: a dice roll, a cleared track, a new project, a generated piece, a part saved over, a SEQ EDIT action. Again redoes it. It keeps one step and is gone after power-off. <b>GLO held + A4</b> is RESOUND: every track gets a new sound for its role, the notes stay.</p>
+</section>
+
+<!-- ===================================================== PERFORM -->
+<section class="chapter" id="perform" data-title="Playing live">
+  <div class="chapter-head"><div class="kicker">Song &amp; stage</div><h1>Playing live</h1>
+  <p class="lead">Hold FX and the keys become effects that act while held and stop the moment you let go. Add mutes, pads, live sequence tricks and part jumps, and the FM-1 is an instrument on stage.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>Hold the FX button and press a key: the music stutters, reverses or slows down like a tape. Let go and it snaps back, in time. Nothing you do here changes your song.</p><p><a class="goal-link" href="#coach-sec" data-goal="punch">Make a live stutter or fill</a><a class="goal-link" href="#coach-sec" data-goal="mute">Mute and bring tracks back</a></p></div>
+  <h2 id="punch">Punch-in effects (hold FX)</h2>
+  <div class="lab"><div class="lab-head"><h3>What each key does with FX held</h3><span class="lab-tag">tap a key</span></div><div id="lab-punch"></div></div>
+  <ul>
+    <li><b>On the whole mix</b> (white keys left): REPEAT 1/8, 1/16, 1/32 (F3 G3 A3), REVERSE (B3), FREEZE (C4); on black keys TAPE STOP (A♯4), PITCH UP / DOWN (C♯5 D♯5), STRETCH (F♯5).</li>
+    <li><b>On the notes</b>: OCT− / OCT+ (D4 E4), 1/2 TEMPO (F4), DEC− / DEC+ (G4 A4), STUTTER 1/8 / 1/16 (B4 C5), ATK+ (D5), ARP (E5), RANDOM (F5), LOOP 3 (G♯4).</li>
+    <li><b>Black keys 1–6</b> mute T1–T6 while held. <b>KNOB 1</b> is the DJ FILTER, <b>KNOB 2–4</b> the macros M2–M4.</li>
+  </ul>
+  <p data-level="core"><b>Lock</b>: hold FX until its map opens and let go without touching anything: the layer stays open ([FX] LOCKED) with both hands free; press FX again to close it. With REC armed and playing, the note effects you hold are recorded into the part's punch-in lane; FX + G5 erases it. The <b>punch-in editor</b> (OCT+ on FX › PUNCH IN) changes what each key does.</p>
+  <h2 id="mutes">Mutes and solos</h2>
+  <ul>
+    <li><b>GLO held</b>: black keys 1–6 mute T1–T6 (latched, saved, and stored in scenes); F3–D4 solo while held; black keys 7–10 mute the drum groups; E4 unmutes everything.</li>
+    <li><b>FX held</b>: black keys 1–6 mute while held.</li>
+    <li><b>GLO › MIXER</b>: KNOB 3 is the selected track's MUTE.</li>
+  </ul>
+  <h2 id="pads" data-level="core">PADS</h2>
+  <p data-level="core">GLO › PADS (GLO's first page) turns white keys 1–6 into one pad per track. KNOB 1 MODE: PLAY (stopped, a held pad plays its track's sequence; playing, only the held tracks sound), MUTE or RESET; KNOB 2 START (RESTART or RESUME); KNOB 3 QUANT; KNOB 4 LATCH.</p>
+  <figure class="real-screen" data-level="core"><img src="assets/screens/x-pads.png" alt="The real JIANT FM PADS page" loading="lazy" width="480"></figure>
+  <h2 id="live-tricks" data-level="core">More live tricks</h2>
+  <ul data-level="core">
+    <li><b>Live sequences</b>: on SEQ › STEP FX, black keys 1–9 bend how a track walks its steps (see <a href="#live-seq">Step FX</a>).</li>
+    <li><b>Part jumps</b>: SAVE + F3–B3 on the next bar; several make a quick chain.</li>
+    <li><b>GLO + PLAY</b> restarts from the top without stopping; <b>SEQ + PLAY</b> is RESYNC.</li>
+    <li><b>EDIT held + a knob</b> is MOMENTARY: a big move that springs back.</li>
+    <li><b>Expression keys</b>: with a note held, OCT+ bends up and OCT− adds vibrato.</li>
+  </ul>
+</section>
+
+<!-- ===================================================== MIX -->
+<section class="chapter" id="mix" data-title="Mix and master">
+  <div class="chapter-head"><div class="kicker">Song &amp; stage</div><h1>Mix and master</h1>
+  <p class="lead">GLO holds the mixer, the tempo and the system settings; FX › MASTER, TAPE and EQ finish the mix.</p></div>
+  <div class="plain" data-level="novice"><b>In plain words</b><p>On GLO › MIXER, KNOB 1 is the selected track's volume and KNOB 2 its left-right place. Hold GLO and the four knobs are four tracks' volumes at once.</p><p><a class="goal-link" href="#coach-sec" data-goal="tempo">Change the tempo</a></p></div>
+  <div class="lab"><div class="lab-head"><h3>Where a note goes</h3><span class="lab-tag">tap a block</span></div><div id="lab-flow"></div></div>
+  <div class="tablewrap"><table><thead><tr><th>GLO page</th><th>Knobs</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>PADS</td><td>MODE · START · QUANT · LATCH</td><td>One pad per track (see <a href="#pads">PADS</a>).</td></tr>
+    <tr><td>MIXER</td><td>LEVEL · PAN · MUTE · BPM / DJ FILT</td><td>A tap of OCT+ swaps KNOB 4 between the tempo and the DJ FILTER.</td></tr>
+    <tr><td>SENDS</td><td>CHORUS · DLY · REV</td><td>The selected track's sends.</td></tr>
+    <tr><td>GLOBAL</td><td>BPM · SWING · CLOCK · TUNE</td><td>Tempo, global swing, the clock source and master tune.</td></tr>
+    <tr><td>GLOBAL ENVELOPE</td><td>ATK · DEC · SUS · REL</td><td>Scales every track's envelope at once; centre leaves them alone.</td></tr>
+    <tr><td>SYSTEM</td><td>TRACKS · LOAD · ROUTE · CPU</td><td>TRACKS 4 or 6, LOAD FULL / LITE / ECO, MIDI ROUTE and the CPU meter.</td></tr>
+    <tr><td>KEY SPLIT</td><td>SPLIT · LOW TRK · HIGH TRK · KEY CUT</td><td>Two tracks on the keys, one each side of a split.</td></tr>
+  </tbody></table></div>
+  <figure class="real-screen"><img src="assets/screens/x-glo.png" alt="The real JIANT FM GLO MIXER page" loading="lazy" width="480"></figure>
+  <p><b>Tempo</b>: GLO held + SELECT, GLO held + F4 to tap it, or GLOBAL's BPM.</p>
+  <h2 id="master" data-level="core">The master</h2>
+  <ul data-level="core">
+    <li><b>MASTER</b>: CLIP (saturation for character), PUNCH (fattens the drums), DUCK (the kick pulls the rest down) and its REL.</li>
+    <li><b>TAPE</b>: tape saturation and wow on the whole mix.</li>
+    <li><b>EQ</b>: LOW 60 Hz, LO MID 250 Hz, HI MID 2 kHz, HIGH 8 kHz, ±12 dB each.</li>
+  </ul>
+  <h2 id="tracks-load" data-level="core">TRACKS and LOAD</h2>
+  <p data-level="core"><b>TRACKS 4</b> (the default) leaves T5 and T6 asleep: they keep their sound and steps and cost nothing. <b>TRACKS 6</b> wakes them; watch the load number in the header. <b>LOAD</b> LITE and ECO swap heavy effects for lighter ones and cut voices when the CPU runs out; projects keep their settings.</p>
+  <h2 id="life" data-level="advanced">LIFE</h2>
+  <p data-level="advanced">HOME › LIFE makes the tracks move each other: FILTER, TIMBRE, STEREO and FX say how much each track's neighbours push that part of its sound. 0 is off; past 80 each sweeps its whole range. It costs two or three points of CPU.</p>
+</section>
+
+<!-- ===================================================== SAVING -->
+<section class="chapter" id="saving" data-title="Saving and backup">
+  <div class="chapter-head"><div class="kicker">Song &amp; stage</div><h1>Saving and backup</h1>
+  <p class="lead">The music you hear lives in memory. Parts, presets, the arrangement and settings live in flash. Know which is which and nothing gets lost.</p></div>
+  <div class="callout warn"><b>The autosave is off by default</b><p>Switching off loses the music you haven't saved into a part. Save into a part (SAVE + C4) before you switch off. With MENU › SYSTEM › RESTORE LAST ON, the autosave copy comes back at power-on; it's written 10 s after the last change, only when stopped, at most once a minute, and never at power-off.</p></div>
+  <div class="tablewrap"><table><thead><tr><th>What</th><th>How it's saved</th><th>Survives power-off?</th></tr></thead><tbody>
+    <tr><td>The music now</td><td>Not by itself: save it into a part. The autosave (if on) keeps a copy.</td><td>Only via the autosave</td></tr>
+    <tr><td>A part (A–D of a project)</td><td>SAVE › PART SLOTS › SAVE (stopped), or SAVE + C4–F4 / OCT+</td><td>Yes (layer saves once you stop)</td></tr>
+    <tr><td>The arrangement</td><td>Automatically, about 2 s after a change, while stopped</td><td>Yes</td></tr>
+    <tr><td>User presets U01–U32</td><td>SAVE › USER › SAVE (stopped)</td><td>Yes</td></tr>
+    <tr><td>Settings (MENU, TRACKS, LOAD)</td><td>Automatically</td><td>Yes</td></tr>
+    <tr><td>The FM6 voice bank</td><td>Sent from the web editor</td><td>Yes, but not in the backup: keep the .syx</td></tr>
+    <tr><td>UNDO</td><td>—</td><td>No</td></tr>
+  </tbody></table></div>
+  <h2 id="save-pages" data-level="core">The SAVE pages</h2>
+  <p data-level="core">SAVE's chain is TOOLS → PART SLOTS → PROJECTS → USER → PRESETS. Pick with the knob, confirm with OCT+. On PROJECTS, KNOB 1 picks a project, KNOB 2 LOAD, KNOB 3 ERASE and KNOB 4 SAVE (all with OCT+). On USER, SAVE, OCT+, OCT+ saves the selected track's sound. A user preset keeps the engine, its sound and a 16-step pattern, but not the DRUM-X kit, which lives in the parts.</p>
+  <figure class="real-screen" data-level="core"><img src="assets/screens/x-save.png" alt="The real JIANT FM SAVE page" loading="lazy" width="480"></figure>
+  <h2 id="backup">The complete backup</h2>
+  <p>The <a href="https://juanjiant-bit.github.io/JIANT/webapp/editor/" target="_blank" rel="noopener">web editor</a>'s <b>Save backup</b> downloads one file with the music now, all six projects with their four parts, the arrangements and scenes, the 32 user presets and the settings. <b>Restore backup</b> puts all of it back. Back up before updating, before returning to the official firmware, and whenever you finish something you love.</p>
+</section>
+
+<!-- ===================================================== SETUP -->
+<section class="chapter" id="setup" data-title="MENU, MIDI and web tools">
+  <div class="chapter-head"><div class="kicker">Connect</div><h1>MENU, MIDI and web tools</h1>
+  <p class="lead">Hold HOME for the MENU: the screen, the controls, the audio and the system. Over USB the FM-1 is a MIDI and audio device; on the web, the editor and Studio reach everything.</p></div>
+  <h2 id="menu">The MENU</h2>
+  <p>SELECT walks every row, ALGORITHM jumps between the tabs, any knob or OCT changes the value, and HOME closes it (and saves the settings).</p>
+  <div class="tablewrap"><table><thead><tr><th>Tab</th><th>Rows worth knowing</th></tr></thead><tbody>
+    <tr><td>DISPLAY</td><td>COLOR (JIANT by default), SCOPE, LARGE, ANIM, LEDS, SCREEN OFF, SAVER, HELP, PRESETS, PANEL</td></tr>
+    <tr><td>CONTROL</td><td>HOLD (how long until a layer opens), KNOB ACCEL, FX LATCH, BPM LOCK, SCALE LEDS, MIDI OUT, MIDI MAP, LEARN, VELOCITY, VEL MIN, AFTERTOUCH, VEL LEARN</td></tr>
+    <tr><td>AUDIO</td><td>SPEAKER EQ, USB LEVEL, CLICK, CLICK LEVEL, COUNT-IN, TRACKS, LOAD, OCT BEND</td></tr>
+    <tr><td>SYSTEM</td><td>USB mode, RESTORE LAST, CPU CORES, CPU CLOCK, BLUETOOTH, CALIBRATION, ABOUT (version and LAST CRASH)</td></tr>
+  </tbody></table></div>
+  <h2 id="velocity" data-level="core">Velocity and aftertouch</h2>
+  <p data-level="core">The keys F3 to C5 read how hard you strike them; the top row C♯5–G5 has no sensor and follows your recent playing. VELOCITY sets the curve (SOFT, NORMAL, HARD or OFF), VEL MIN the softest value, and VEL LEARN lets each key learn your touch. AFTERTOUCH (pressing a held key harder) is the MOD matrix's AT source; new sounds route it to the filter.</p>
+  <h2 id="midi" data-level="core">MIDI and USB</h2>
+  <ul data-level="core">
+    <li><b>USB</b> is class-compliant MIDI and audio: the mix reaches the computer as an audio input.</li>
+    <li><b>MIDI IN</b> over USB and the TRS jack; GLO › SYSTEM › ROUTE decides which track each channel plays. Notes on an armed track are recorded.</li>
+    <li><b>MIDI OUT</b> over USB only (MENU › CONTROL): KEYS (the default), CLOCK, ALL (every note it plays) or OFF. Track T<i>n</i> sends on channel <i>n</i>.</li>
+    <li><b>Clock</b>: GLO › GLOBAL › CLOCK USB or TRS follows that input's clock.</li>
+    <li><b>Channel 16</b> runs the song: program 0–3 jumps to part A–D, 16–21 loads project 1–6.</li>
+  </ul>
+  <div id="midi-table" data-level="core"></div>
+  <h2 id="webtools">The web tools</h2>
+  <p>All on the <a href="https://juanjiant-bit.github.io/JIANT/" target="_blank" rel="noopener">official site</a>, in Chrome or Edge: the emulator, the installer, the editor (every parameter, FM6 patches, MATH formulas, projects and the complete backup), Studio (projects, backups and conversion of old projects) and the velocity view. See <a href="#companions">the companion pages</a>.</p>
+</section>
+
+<!-- ===================================================== VERSIONS -->
+<section class="chapter" id="versions" data-title="Version history">
+  <div class="chapter-head"><div class="kicker">Deeper</div><h1>Version history</h1>
+  <p class="lead">JIANT FM began as a fork of Felucca and changes almost daily. These are the milestones that change how you use it; the full list is in the firmware's own changelog.</p></div>
+  <div id="versions-timeline" class="timeline"></div>
+</section>
+
+<!-- ===================================================== TROUBLE -->
+<section class="chapter" id="trouble" data-title="Troubleshooting">
+  <div class="chapter-head"><div class="kicker">Deeper</div><h1>Troubleshooting</h1>
+  <p class="lead">The usual surprises and what to do about them, from the manual's own FAQ.</p></div>
+  <div class="tablewrap"><table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+    <tr><td>The installer finds no FM-1</td><td>Switch it on, use a USB data cable straight into the computer (no hub), close other programs using its MIDI port (the M-VAVE app, a DAW, another editor tab), replug and reload.</td></tr>
+    <tr><td>"This browser has no WebMIDI"</td><td>Use Chrome or Edge on a computer. iPhone, iPad and Safari can't.</td></tr>
+    <tr><td>An update stopped half way</td><td>Don't switch it off: replug and press the same button; it resumes.</td></tr>
+    <tr><td>A black screen after an update</td><td>Connect it and press Install again; if the computer sees WL80UBOOT, that's the chip's boot mode and the installer can write it.</td></tr>
+    <tr><td>FLASH PART MISSING or BLUETOOTH PART MISSING</td><td>Reinstall with the web installer (the same version is fine); other flashing tools don't write those parts.</td></tr>
+    <tr><td>T5 or T6 is silent</td><td>TRACKS is 4: set GLO › SYSTEM › TRACKS 6.</td></tr>
+    <tr><td>SELECT doesn't change the tempo</td><td>SELECT walks pages; the tempo is GLO held + SELECT, or GLO + F4 to tap it.</td></tr>
+    <tr><td>PART EMPTY or ADD A SONG ROW</td><td>A row points to an empty part, or there are no rows.</td></tr>
+    <tr><td>SONG PLAYS: STOP IT TO EDIT</td><td>A song or quick chain is playing: stop it, or turn SONG mode off with SAVE + D5.</td></tr>
+    <tr><td>Notes play higher or lower than the roll shows</td><td>Look at SCL › ALL TR.</td></tr>
+    <tr><td>Something still plays after a clear</td><td>It may be the punch-in lane: REC held + FX, or SEQ held + REC for everything.</td></tr>
+    <tr><td>Clicks, stutters, load near 99</td><td>Keep TRACKS 4, try LOAD LITE or ECO, use fewer voices, lighter reverbs (CLOUD and SHIMMER are the heaviest).</td></tr>
+    <tr><td>A button does the wrong thing</td><td>Hold OCT− and OCT+ while powering on (or MENU › SYSTEM › CALIBRATION) and teach each control.</td></tr>
+    <tr><td>A red JIANT CRASH screen</td><td>It restarts by itself. Take a photo and note the version; MENU › SYSTEM › ABOUT keeps the LAST CRASH. If it repeats, try CPU CORES 1 CORE, then CPU CLOCK 320 MHZ.</td></tr>
+    <tr><td>My songs aren't kept after power-off (a newer FM-1)</td><td>Install the current version: it knows the newer flash chip.</td></tr>
+    <tr><td>Where did my Felucca samples go?</td><td>JIANT FM has no user samples; that flash now holds the songs.</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ===================================================== REFERENCE -->
+<section class="chapter" id="reference" data-title="How do I… and glossary">
+  <div class="chapter-head"><div class="kicker">Reference</div><h1>How do I…, every page, and the glossary</h1>
+  <p class="lead">Quick answers, every page's four knobs, and the words this guide uses.</p></div>
+  <h2 id="howto-sec">How do I…</h2>
+  <div class="filterbar"><input id="howto-filter" type="search" placeholder="Filter (e.g. tempo, save, mute)" aria-label="Filter how-to answers"></div>
+  <div id="howto-table"></div>
+  <h2 id="pages-sec" data-level="core">Every page and its knobs</h2>
+  <div class="filterbar" data-level="core"><input id="pages-filter" type="search" placeholder="Filter pages (e.g. delay, SEQ, cutoff)" aria-label="Filter pages"></div>
+  <div id="pages-table" data-level="core"></div>
+  <h2 id="glossary-sec">Glossary</h2>
+  <div class="filterbar"><input id="glossary-filter" type="search" placeholder="Filter the glossary" aria-label="Filter the glossary"></div>
+  <div id="glossary-table"></div>
+</section>
+
+<!-- ===================================================== SOURCES -->
+<section class="chapter" id="sources" data-title="Sources and credits">
+  <div class="chapter-head"><div class="kicker">Reference</div><h1>Sources and credits</h1>
+  <p class="lead">Where every fact in this guide comes from, who made JIANT FM, and what we couldn't confirm.</p></div>
+  <h2 id="primary">Primary sources</h2>
+  <ul>
+    <li><a href="https://github.com/juanjiant-bit/JIANT" target="_blank" rel="noopener">JIANT FM's source code</a> at V10.9.07 (commit c1fb157), including its manual (docs) and the layer maps drawn by the firmware.</li>
+    <li>The <a href="https://juanjiant-bit.github.io/JIANT/manual/" target="_blank" rel="noopener">official manual</a> and site.</li>
+    <li>The screens in this guide are captures of the firmware itself, built from that commit and run as the emulator.</li>
+  </ul>
+  <h2 id="credits">Credits</h2>
+  <p><b>JIANT FM</b> is by Juan Ignacio Antonucci (Juan Jiant), GPL-3.0. It is a fork of <b>Felucca</b> by Leo Kuroshita (Hügelton Instruments), with its song system from <b>SLOOP</b> by Andre Rezemini. It also draws on Velo and the X0X emulator by Charles Vestal, msfa / Dexed (Apache-2.0) for FM6, klattsch as a design reference for VOICE, and fm1-clk320-probe by curist. Fonts: IBM Plex Mono, Michroma, Chakra Petch and Inter Tight (SIL OFL), Fukiai (MIT). The M-VAVE FM-1 is M-VAVE's.</p>
+  <p>This guide's own code is MIT-licensed. The emulator in <code>emu/</code> and the screen captures come from JIANT FM and stay under GPL-3.0; see the repository's README.</p>
+  <h2 id="caveats">What we couldn't confirm</h2>
+  <ul>
+    <li>The exact order of stages inside the firmware in the "where a note goes" diagram. <span class="badge unverified">unverified</span></li>
+    <li>Some details of the SAVE layer's map cards in the screen explainer, read from the drawing code rather than seen on hardware. <span class="badge unverified">unverified</span></li>
+    <li>Moving the cursor with SELECT during step recording, tested only in the emulator. <span class="badge unverified">unverified</span></li>
+    <li>The FM, analog and basics labs are small browser models to hear an idea, not JIANT FM's own sound. <span class="badge unverified">model</span></li>
+    <li>Parts of the official manual are older than V10.9.07: the FX layer's KNOB 1 is the DJ FILTER (KNOB 2–4 are M2–M4, not M1–M4), and the macros are no longer on a held LFO. This guide follows the firmware. <span class="badge unverified">manual out of date</span></li>
+  </ul>
+  <div class="callout note"><b>Found a mistake?</b><p>JIANT FM changes quickly. When this guide and the official manual disagree, the manual and the firmware win.</p></div>
+</section>
+
+<footer class="footer"><p>JIANT FM Field Guide · an unofficial guide to <a href="https://github.com/juanjiant-bit/JIANT" target="_blank" rel="noopener">JIANT FM</a> V10.9.07 on the M-VAVE FM-1. Not affiliated with Juan Jiant, Hügelton Instruments or M-VAVE. Guide code MIT; emulator and screens GPL-3.0.</p></footer>
+</main>
+</div>
+<script src="assets/js/data.js?v=20261214a"></script>
+<script src="assets/js/walks.js?v=20261214a"></script>
+<script src="assets/js/panel.js?v=20261214a"></script>
+<script src="assets/js/guide.js?v=20261214a"></script>
+<script src="assets/js/labs.js?v=20261214a"></script>
+<script src="assets/js/audio.js?v=20261214a"></script>
+<script src="assets/js/basics.js?v=20261214a"></script>
+<script src="assets/js/coach.js?v=20261214a"></script>
+<script src="assets/js/learn.js?v=20261214a"></script>
+<script src="assets/js/explain.js?v=20261214a"></script>
+<script src="assets/js/idm.js?v=20261214a"></script>
+<script src="assets/js/emu.js?v=20261214a"></script>
+<script src="assets/js/screens.js?v=20261214a"></script>
+<script src="assets/js/app.js?v=20261214a"></script>
+</body>
+</html>
