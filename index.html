@@ -429,7 +429,36 @@
   <p data-level="core">On EUCLID, <b>OCT+</b> mutates the pattern now and <b>OCT−</b> goes back to what the knobs dialled. On MODES, OCT+ makes a new variation and OCT− goes back one. Undo with <b>GLO + G4</b>. EUCLID is blocked while a song plays.</p>
 
   <h2 id="playheads" data-level="advanced">PLAYHEADS</h2>
-  <p data-level="advanced">Extra playheads read the same pattern at their own RATE, direction (DIR) and interval (INTVL): canons and counter-melodies from one sequence. The roll draws them as lines while they play.</p>
+  <p data-level="advanced">Three extra playheads (heads 2–4) read the track's own steps: canons, counterpoint and patterns phasing against themselves. KNOB 1 <b>HEAD</b> picks one, KNOB 2 <b>RATE</b> (OFF, 1/4, 1/3, 1/2, 2/3, x1, 3/2, x2, x3, x4 of the track's speed), KNOB 3 <b>DIR</b> (FWD, REV, PING, RND), KNOB 4 <b>INTVL</b> (−14 to +14 scale degrees; a drum track keeps its lanes). A head plays each step's notes with its velocity, accent and chance and the track's GATE, but not its components, locks or ratchets.</p>
+  <h2 id="seq-pages" data-level="advanced">The other SEQ pages, knob by knob</h2>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>STEP (melodic)</td><td>SEQ (A–D)</td><td>NOTE</td><td>TIME: REST, TIE, NOTE, 2–16 ST</td><td>VEL 1–127, then ACC / SLD / A+S</td></tr>
+    <tr><td>STEP (DRUM grid)</td><td>SEQ</td><td>LANE</td><td>HIT</td><td>ACC</td></tr>
+    <tr><td>NOTE</td><td>FOCUS (the chord or one note)</td><td>PITCH</td><td>MOVE (a step left/right)</td><td>MICRO −32/64…+31/64</td></tr>
+    <tr><td>RHYTHM</td><td>SPAN 1–64</td><td>FIT OFF/ON</td><td>—</td><td>—</td></tr>
+    <tr><td>TRACK</td><td>PITCH</td><td>CHANCE</td><td>HUMAN</td><td>REC GRID</td></tr>
+    <tr><td>AUTOMATION</td><td>PLAY on/off</td><td>EVENT count</td><td>LOCK count</td><td>CLEAR (OCT+)</td></tr>
+    <tr><td>AUTO LIST</td><td>ROW</td><td>STEP</td><td>PARAM</td><td>VALUE</td></tr>
+    <tr><td>LYRIC STEP (VOICE)</td><td>STEP</td><td>WORD</td><td>SYLL</td><td>PLACE</td></tr>
+    <tr><td>TRACK GEN</td><td>GENRE</td><td>SEED</td><td>ROLE (a kit: BUSY)</td><td>ENERGY (OCT+ makes it)</td></tr>
+  </tbody></table></div>
+  <p data-level="advanced"><b>AUTO LIST</b>: on the row <b>+ ADD LOCK</b>, OCT+ adds a lock; on a record, OCT+ switches it between LOCK and AUTO, and SEQ held + G5 deletes it. <b>NOTE</b> fixes a note that came in early or late: FOCUS it, then MOVE shifts it a step (FOCUS ALL moves the whole chord). <b>PRESETS</b> on any SEQ page moves the step cursor: slowly a step, fast a bar.</p>
+  <h2 id="mutate-every" data-level="advanced">MUTATE: EVERY</h2>
+  <p data-level="advanced">On EUCLID, hold <b>OCT+</b> and turn <b>KNOB 4</b> for <b>EVERY</b>: OFF, 1, 2, 4 or 8 bars. While playing, the track's EUCLID pattern then mutates by itself that often; the new pattern is worked out in the last beat and lands on the next bar. Every mutation starts from the <b>anchor</b> (what you last dialled on EUCLID and MODES or MELODY), so it orbits your pattern instead of drifting. VARY sets how far it goes. It pauses while a song plays.</p>
+  <h2 id="clay" data-level="advanced">DRONE CLAY</h2>
+  <p data-level="advanced">A per-track sequencer from JIANT BYTE: a very low held drone in the track's own voice, and four modulators that strike gestures on any parameter, each on its own rhythm. On a DRUM track the drone is the kit's kick.</p>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>DRONE CLAY</td><td>CLAY OFF/ON</td><td>DRONE (root, octave 0–3)</td><td>PITCH −24…+36</td><td>RATE (HOLD, 1/64…4BAR, dotted, triplets, quintuplets…)</td></tr>
+    <tr><td>CLAY MOD</td><td>MOD 1–4</td><td>DEST</td><td>SHAPE</td><td>AMOUNT</td></tr>
+    <tr><td>CLAY RHYTHM</td><td>MOD 1–4</td><td>RATE</td><td>EUCLID (--, FUSE, 1/1, 1/4…7/8, polyrhythms)</td><td>DECAY</td></tr>
+    <tr><td>CLAY TIME</td><td>RUN: SONG, FREE, SONG NOKEY, FREE NOKEY</td><td>SEED</td><td>—</td><td>—</td></tr>
+  </tbody></table></div>
+  <ul data-level="advanced">
+    <li><b>DEST</b>: PITCH, CUTOFF, SHAPE, VOLUME, PAN, DIST, CHORUS, DELAY, REVERB, LFO RATE, VIBRATO, the engine's eight EDIT knobs by name, VOICE CUT, LEVEL.</li>
+    <li><b>SHAPE</b> families: drum hits (KICK, SNARE, HAT… on any engine), tables (SINE, S&amp;H, DRIFT, SPRING…), gestures (RAMP, RISER, STUTTER…), real notes on the scale (ARP UP/DN, CHORD m/M, SUS4, m7, CLUSTER, +OCT, +5TH) and FM x1/2…x7. AMOUNT 0 strikes nothing.</li>
+    <li>With RUN on SONG or FREE, every key plays its note and also strikes the MOD picked on the CLAY pages, as hard as you play. NOKEY leaves the keys as plain notes.</li>
+    <li>Recording while playing writes each strike onto that MOD's <b>line</b> (32 steps of its RATE), which then plays instead of its EUCLID. Turning its EUCLID clears the line.</li>
+  </ul>
 
   <h2 id="seqedit" data-level="core">SEQ EDIT and copy-paste</h2>
   <p data-level="core">Hold <b>SEQ</b> on any SEQ page and the screen becomes <b>[SEQ] EDIT</b>: its keys work on the selected steps, or the whole track with none selected (F3 CLEAR, F4 CLR AUTO, G5 CLR STEP and more, named on its map). Hold two or more step keys to select a range.</p>
@@ -439,6 +468,21 @@
     <li><b>Clear some steps:</b> hold their keys and press EDIT.</li>
     <li><b>Undo a step edit:</b> SEQ held + F♯5, or GLO + G4.</li>
   </ul>
+  <h3 id="seqedit-keys" data-level="advanced">SEQ EDIT in full</h3>
+  <p data-level="advanced">With SEQ held: KNOB 1 and 2 set the selection's START and END (A3 swaps them to MOVE and WIDTH), KNOB 3 picks the ACTION and KNOB 4 its amount; <b>D5</b> or <b>OCT+</b> does it. The selection stays with the track until you clear it. While a song plays it says SONG PLAYS: STOP IT TO EDIT.</p>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>Key (SEQ held)</th><th>Does</th></tr></thead><tbody>
+    <tr><td>B3 · C4 · D4 · E4</td><td>Select bar 1–4</td></tr>
+    <tr><td>G3 or OCT−</td><td>No selection: the actions work on the whole track</td></tr>
+    <tr><td>F3 · F4</td><td>CLEAR the steps · CLR AUTO (locks and automation only)</td></tr>
+    <tr><td>C5 · E5 · F5</td><td>DUP (copy right after itself, LEN grows) · COPY · PASTE</td></tr>
+    <tr><td>G5</td><td>CLR STEP (the cursor step; on AUTO LIST, the record)</td></tr>
+    <tr><td>C♯5 · D♯5</td><td>NUDGE the notes 4/64 of a step earlier · later</td></tr>
+    <tr><td>G4 · A4 · B4</td><td>DRUM: the lane's CLEAR · REVERSE · FILL (the lane picked with black keys 1–8)</td></tr>
+    <tr><td>F♯5</td><td>UNDO the last edit; again, REDO</td></tr>
+    <tr><td>REC · PLAY</td><td>CLEAR ALL SEQUENCES? · RESYNC (playing)</td></tr>
+  </tbody></table></div>
+  <p data-level="advanced"><b>The 25 actions</b> (KNOB 3): STRETCH, SQUEEZE, REPEAT, NUDGE, ROTATE, SHIFT, REVERSE, DUP, COPY, PASTE (OVER or INSERT), CLEAR, CLR AUTO, CLR STEP, VEL RND, NOTE RND, HUMANIZE, TRANSP, OCTAVE, THIN, INVERT, STUTTER, ARP (a tied chord into one note a step), MUTATE, GEN (the track's generator writes inside the selection only, in any genre) and RANDOM (new notes or hits on a 1/4–1/32 grid). NOTE RND, TRANSP, OCTAVE, INVERT and ARP say NOTES ONLY on a drum track.</p>
+  <p data-level="advanced">Since V10.8.92, SHIFT, TRANSP, OCTAVE, NUDGE, ROTATE and STRETCH apply as you turn KNOB 4, with no OCT+, and F♯5 undoes the whole turn. The V10.9.07 source allows wider amounts than the manual's table: ROTATE and SHIFT ±63, TRANSP ±48, OCTAVE ±8, and REPEAT up to 9 (FILL).</p>
 
   <h2 id="locks" data-level="core">Parameter locks and automation</h2>
   <p data-level="core">On STEP, hold a step and turn a knob: that step gets its own value of the parameter that knob edits on the sound page you visited last. Tap EDIT while holding the step to clear its locks. Locks and automation share 64 records per section (all tracks together); recorded curves are thinned so more fits, and AUTO LIST shows each record.</p>
@@ -450,7 +494,8 @@
     <tr><td>All six tracks' steps, automation and the punch-in lane</td><td>SEQ held + REC, then OCT+</td></tr>
     <tr><td>Some steps</td><td>Their step keys held + EDIT</td></tr>
     <tr><td>Only the track's automation</td><td>SEQ held, then F4 CLR AUTO</td></tr>
-    <tr><td>Everything (a new project)</td><td>SAVE › TOOLS › NEW PROJECT</td></tr>
+    <tr><td>One section's automation (FX, EDIT, ENV, LFO, SCL, ARP; GLO: all tracks' level and pan)</td><td>REC held + that button</td></tr>
+    <tr><td>Everything (a new project)</td><td>SAVE › TOOLS, TARGET PROJECT, ACTION CLEAR, hold OCT+ (UNDO brings it back)</td></tr>
   </tbody></table></div>
   <p data-level="core"><b>RESYNC</b>: SEQ held + PLAY while playing starts every track from its first step on the next bar.</p>
 </section>
@@ -543,6 +588,52 @@
     <div class="card"><h3>MOMENTARY</h3><p>Hold EDIT and turn a knob on any page: the change is live, and when you let go of EDIT every value glides back. A safe way to perform big moves.</p></div>
   </div>
   <p data-level="core">The EDIT layer (EDIT held) has <b>F3 INIT</b>, the engine's own plain sound, and <b>G3 RECALL</b>, the sound as the current part stored it; both ask first and leave the steps alone. Switching engine fades the old one out and the held notes carry on in the new one.</p>
+  <h2 id="engine-deep" data-level="advanced">Engine details the overview leaves out</h2>
+  <p data-level="advanced">These come from the manual and were checked against the V10.9.07 source. Where the two differ, the firmware wins and the difference is listed in <a href="#manual-diff">Where the manual and the firmware differ</a>.</p>
+  <h3 id="animal-deep" data-level="advanced">ANIMAL: six modes</h3>
+  <p data-level="advanced">A note starts a call: the key sets the tension (pitch) and velocity the pressure. <b>MODE</b> picks the source and relabels the other seven knobs. The first page is <b>CREATURE</b> (MODE + three mode knobs), the second <b>HABITS</b>.</p>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>MODE</th><th>CREATURE knobs 2–4</th><th>HABITS knobs</th><th>Models</th></tr></thead><tbody>
+    <tr><td>CMOS</td><td>TOUCH · COUPLE · CAP</td><td>HYST · RATE · GROUP · FM</td><td>The 40106/4093 "bird machine" circuit</td></tr>
+    <tr><td>PULSE</td><td>CLICK · Q · SIZE</td><td>DETUNE · RATE · GROUP · TEMP</td><td>Crickets, cicadas, frogs</td></tr>
+    <tr><td>WHSTL</td><td>PRESS · CHAOS · SIZE</td><td>SWEEP · RATE · GROUP · TEMP</td><td>Bird whistles</td></tr>
+    <tr><td>WING</td><td>BUZZ · DRIFT · SIZE</td><td>DOPPLR · RATE · GROUP · TEMP</td><td>Mosquito, bee, fly</td></tr>
+    <tr><td>GLOTT</td><td>MOUTH · ROUGH · SIZE</td><td>SWEEP · RATE · GROUP · AIR</td><td>Mammals: wolf, roar, purr</td></tr>
+    <tr><td>DOG <span class="badge">V10.9.00</span></td><td>MOUTH · GROWL · SIZE</td><td>HOWL · RATE · GROUP · RASP</td><td>A bark whose pitch drops from 7 semitones up; HOWL above 0 glides a held note up into a howl, below 0 a whine</td></tr>
+  </tbody></table></div>
+  <ul data-level="advanced">
+    <li><b>RATE</b> is syllables a second (0.05–40). <b>GROUP</b>: HOLD (one syllable for the whole note), TRILL (no gaps) or <i>n</i>+<i>m</i> (<i>n</i> syllables, <i>m</i> silent; 3+9 is a field cricket). <b>TEMP</b> speeds every rate the way warmth does in insects.</li>
+    <li><b>SIZE</b> shifts the animal a semitone per step (64 is as played); on GLOTT and DOG it is the vocal tract's length instead. <b>SWEEP</b> hooks each syllable onto the note from below (+) or above (−).</li>
+    <li>The firmware has <b>31 presets</b>, from CMOS BIRD to HOWL, including CRICKET PLK, GLASS FROG, SWARM PAD, HUM BASS, HIVE MIND and the INIT sounds per mode. The manual's list of 24 is older.</li>
+  </ul>
+  <h3 id="voice-words" data-level="advanced">VOICE: words and lyrics</h3>
+  <p data-level="advanced">EDIT › <b>WORDS</b> (VOICE tracks only) has <b>LANG</b>, <b>LYRIC</b> and <b>CONS</b>. LANG is OFF (the plain vowels) or one of nine languages: ES, EN, JA, RU, DE, FR, ZH, PT, GN. Each note sings the next syllable; holding the note holds the vowel, and the final consonants sound on release. Several voices sing the same syllable as a choir.</p>
+  <ul data-level="advanced">
+    <li><b>LYRIC</b>: TEXT (your own words), <b>W1–W16</b> (phrases of real words from the language's bank, each always the same) or <b>S1–S8</b> (scat syllables).</li>
+    <li>With LANG on, the VOWELS page reads <b>POS · THEME · ARTIC · SHIFT</b> and SOURCE reads <b>BUZZ · BREATH · RESO · LOOP</b>. POS AUTO steps through the lyric; a number jumps to that syllable, so a lock on a step starts a line there. THEME picks the W words (LOVE, NIGHT, SEA, SKY, ANY, ROAD, DREAM, FIRE). LOOP restarts the lyric every 1, 2, 4 or 8 pattern loops.</li>
+    <li><b>Typing a lyric</b>: on WORDS press OCT+. It's the NAME screen with room for 63 characters; KNOB 3 rolls a phrase in the track's language and theme, OCT+ sets it (also while playing), OCT− cancels. In the text, <b>-</b> holds a syllable over the next note and <b>_</b> joins words. Write ñ as NY. The web editor's Lyric box converts accents for you.</li>
+  </ul>
+  <h3 id="math-user" data-level="advanced">MATH: ALGO USER, your own formula</h3>
+  <p data-level="advanced">Each MATH track can hold one formula of yours, played at ALGO <b>USER</b> (the value before B01/F01). Write or generate it in the web editor's MATH tab, or in Studio, and send it to the track; the editor sets ALGO USER and BYTE (integer formula) or FLOAT (fixed-point).</p>
+  <ul data-level="advanced">
+    <li>Variables: <code>t</code> time, <code>w</code> the note's phase, <code>a</code> = 1 + VARIANT/8, <code>n</code> note, <code>v</code> velocity. Functions: sin cos tri saw sqr abs min max floor int fix rnd sat clip, plus C operators and <code>"..."[i]</code> tables.</li>
+    <li>Limits: 64 bytes compiled, worked out at most 11,025 times a second, and four USER voices at once across all tracks.</li>
+    <li>The formula is saved with the project, not in a user preset: a preset keeps ALGO USER and plays whatever formula the track holds. SAVE › TOOLS › CLEAR PROJECT erases it.</li>
+  </ul>
+  <h3 id="wave-deep" data-level="advanced">WAVE: wavetables</h3>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>Page</th><th>KNOB 1</th><th>KNOB 2</th><th>KNOB 3</th><th>KNOB 4</th></tr></thead><tbody>
+    <tr><td>WAVE</td><td>A (table)</td><td>POS</td><td>WARP: OFF SYNC BEND MIRROR QUANT FM</td><td>AMT</td></tr>
+    <tr><td>OSC B</td><td>B (table)</td><td>MIX A…B</td><td>DETUNE (3 voices)</td><td>SUB (sine an octave down)</td></tr>
+  </tbody></table></div>
+  <p data-level="advanced">Tables: SINE FM2 FMR TRISY SAWSQ DRIVE RING FOLD ODD PULSE STEP BITS FORMT NOISE SINTR SATUR, plus <b>U1–U6</b> sent from Studio's wavetable editor (an empty slot plays SINE). The MOD matrix's SHAPE also moves POS. With FM, MIX, DETUNE and SUB all on, a voice costs about 2.6 ANALOG voices.</p>
+  <h3 id="ext-swarm" data-level="advanced">EXT › SWARM: Bluetooth closeness as a melody</h3>
+  <p data-level="advanced">EXT with SOURCE <b>SWARM</b> makes a melody from how near something is. The closeness comes from <b>PROX</b> (a connected phone's signal, with BLUETOOTH ON), <b>AIR</b> (the nearest device heard, with BLUETOOTH AIR) or <b>ALONE</b> (nothing heard, so it wanders by itself). SWARM and SWARM 2 hold a FAR and a NEAR state (KNOB 1 SIDE, then RATE, MOVE, TONE, NOISE, MOD and WAVE) and the closeness morphs between them; coming nearer moves the melody up the track's scale, moving away moves it down. Calibrate PROX's FAR and NEAR on MENU › SYSTEM › BLUETOOTH (OCT− / OCT+, held still for about 2.5 s). On the INPUT page, MODE <b>&gt;T1–&gt;T6</b> turns SWARM into a note source that plays another track's engine.</p>
+  <h3 id="filter-deep" data-level="advanced">FILTER, FOCUS and voices</h3>
+  <ul data-level="advanced">
+    <li><b>KEY TRK</b> (OCT+ held + KNOB 2 on FILTER): at 50 and 100 the cutoff follows the newest note; <b>NOTE</b> also snaps the modulated cutoff to semitones, so MOD SEQ on CUT plays tuned resonances.</li>
+    <li><b>COMB</b> is tuned to the note (CUT 64 is the note, ±32 semitones) and RES sets the ring from 25 ms to about 9 s. COMB is metallic; <b>COMB−</b> keeps only odd harmonics, hollow like a clarinet.</li>
+    <li><b>FOCUS</b> (synth engines, not FM6, DRUM or EXT): KNOB 1 picks one of the engine's eight parameters, KNOB 2 sets it, KNOB 3 picks the MOD slot on it and KNOB 4 its amount. ANALOG's NOISE and DRIVE and WHEEL's DRIVE live here.</li>
+    <li><b>VEL</b> on VOICE 2 (0–100 %) sets how much velocity reaches this sound; factory bass presets load at 0 %.</li>
+  </ul>
 </section>
 
 <!-- ===================================================== DRUMS -->
@@ -553,11 +644,36 @@
   <h2 id="kits">The eleven kits</h2>
   <div class="cards" id="kits-cards"></div>
   <h2 id="kit-pages" data-level="core">The pages</h2>
-  <p data-level="core">The pages go from the whole kit to one sound, then volumes and stereo. <b>KIT</b>: MORPH, TUNE, TONE, DECAY. <b>KIT 2</b>: NOISE, FM ENV, FOLD, DRIVE. <b>KIT 3</b>: BP, FEEDBK, HANDS (more people clapping) and GLUE (a bus compressor). Then the SOUND pages edit one sound at a time.</p>
+  <p data-level="core">V10.9.07 has nine DRUM-X pages, from the whole kit to one sound, then cross-mod and the filter:</p>
+  <div class="tablewrap" data-level="core"><table><thead><tr><th>Page</th><th>Knobs</th></tr></thead><tbody>
+    <tr><td>KIT</td><td>MORPH · SNAP · TONE · DECAY</td></tr>
+    <tr><td>KIT 2</td><td>NOISE · BODY · GLUE (a bus compressor)</td></tr>
+    <tr><td>LEVEL</td><td>GAIN · LEVEL (dB) · PAN</td></tr>
+    <tr><td>SOUND</td><td>SOUND (picks one of the eight) · PITCH · DECAY · LEVEL</td></tr>
+    <tr><td>SOUND 2</td><td>SOUND · NOISE · COLOR · PMOD (on the clap, HANDS: more people clapping)</td></tr>
+    <tr><td>SOUND 3</td><td>SOUND · WAVE · FILTER · P.ENV</td></tr>
+    <tr><td>SOUND 4</td><td>SOUND · SIDE (A or B) · SEND · KEY MAP</td></tr>
+    <tr><td>CROSS MOD</td><td>RATE · DEPTH · SHAPE · RAND</td></tr>
+    <tr><td>FILTER</td><td>TYPE · CUT · RES · IMAGE</td></tr>
+  </tbody></table></div>
+  <p class="small muted" data-level="core">Read from the running V10.9.07 firmware. The official manual still lists an older layout with KIT 3, KIT 4, FM ENV, FOLD, BP and FEEDBK; V10.7.63 merged it into these nine pages.</p>
   <figure class="real-screen" data-level="core"><img src="assets/screens/x-drum.png" alt="The real JIANT FM DRUM-X grid" loading="lazy" width="480"></figure>
   <h2 id="drum-keys" data-level="core">The kit on the keys</h2>
   <div id="drumoct-table" data-level="core"></div>
   <div id="hits-table" data-level="advanced"></div>
+  <h3 id="drum-extended" data-level="advanced">KEY MAP: EXTENDED or CLASSIC</h3>
+  <p data-level="advanced">SOUND 4's KEY MAP decides what OCT does on a drum track. <b>CLASSIC</b> is the table above. <b>EXTENDED</b> (the default for a new DRUM-X track) gives each octave a job, named on screen as you change it:</p>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>OCT</th><th>EXTENDED</th></tr></thead><tbody>
+    <tr><td>+2 / +3</td><td>RATCH SETS: the hits ratcheted while held</td></tr>
+    <tr><td>+1</td><td>FILLS: nine kinds of real fill (rolls, tom runs, flams, 3-3-2…) in three lengths, with a crash on the next downbeat</td></tr>
+    <tr><td>0</td><td>The kit as usual</td></tr>
+    <tr><td>−1</td><td>KICK / TOM played chromatically; with KEY MAP set to one sound (KICK … BELL), that sound over all 27 keys</td></tr>
+    <tr><td>−2</td><td>FX KIT: longer, fed-back, folded or noisier variants of the sounds</td></tr>
+    <tr><td>−3</td><td>FLAM</td></tr>
+  </tbody></table></div>
+  <p data-level="advanced"><b>Editing a hit's mode</b>: on SEQ › STEP (the drum grid) KNOB 2 picks the sound and KNOB 3 HIT sets it on the cursor step: --, ON, x2, x4, x8, SHORT, GHOST, FLAM. Each sound keeps its own mode on each step, so a hat roll doesn't ratchet the kick on the same step.</p>
+  <p data-level="advanced"><b>MIDI drum notes</b>: 35–81 play the General MIDI drum map as always. The notes outside that range play variations by pitch class: <b>0–10 FLAM, 11–22 GHOST, 23–34 SHORT, 82–93 REPEAT 1/2, 94–105 REPEAT, 106–127 x2</b>. A setup that sends a kick on note 24 now hears it SHORT, so keep drum notes inside 35–81 (36–47 for the kit's own).</p>
+  <p data-level="advanced">One kit per part is shared by every DRUM track. Browsing kits on another track while one already plays DRUM-X keeps the playing kit (KIT OF T4 KEPT), so load kits on the drum track itself.</p>
   <h2 id="drum-mutes" data-level="core">Grid and mutes</h2>
   <ul data-level="core">
     <li>On SEQ › STEP the white keys are steps and black keys 1–8 pick (and play) the lane; black key 9 held turns the white keys into accents.</li>
@@ -610,6 +726,26 @@
   <p data-level="core">A two-band compressor on each track (FX › TRACK's fourth page): it brings the quiet parts up and squeezes the loud parts down, then drives them into a soft clip. DEPTH 0 is off and costs nothing; 30–60 is musical, 80–100 brutal, and 85–100 is the extreme zone for squashed basses.</p>
   <h2 id="djfilter" data-level="core">DJ FILTER</h2>
   <p data-level="core">One knob on the whole mix: centre is off and out of the chain, left a low-pass sweeping down, right a high-pass. Turn it with <b>FX held + KNOB 1</b>, or on GLO › MIXER's KNOB 4 after a tap of OCT+ (the card then reads DJ FILT instead of BPM).</p>
+  <h2 id="fx-deep" data-level="advanced">Delay, reverb, chorus and slicer in detail</h2>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>Page</th><th>Knobs and what they hide</th></tr></thead><tbody>
+    <tr><td>DLY</td><td>TIME (4BAR…1/32 with dotted 1/4D 1/8D 1/16D, or free 5 ms–2.95 s) · FEEDBK · TONE · MIX. Hold OCT+ and turn KNOB 4 for the delay's GATE.</td></tr>
+    <tr><td>DLY 2</td><td>WIDE (the right echo later) · GRAIN PITCH (±12 semitones a repeat) · SPRAY · MOD (tape wow and flutter; 0 is clean, about 20 sounds like tape)</td></tr>
+    <tr><td>DLY 3</td><td>TYPE ANALOG or DIGITAL · PING (left-right repeats) · DRIVE (saturation inside the feedback loop)</td></tr>
+    <tr><td>REVERB</td><td>TYPE · SIZE · then by type: ROOM/SPRING DAMP·PRE, SHIMR DAMP·AIR, RESO FOLLOW (T1–T6)·PITCH, CLOUD DAMP·AIR. Hold OCT+ and turn KNOB 4 for the reverb's GATE.</td></tr>
+    <tr><td>REVERB 2</td><td>MOD (DIFF on ROOM) · RATE · FILT (resonant input tone) · WIDE</td></tr>
+    <tr><td>GATE</td><td>REV gate · DLY gate, 0–127 each</td></tr>
+    <tr><td>CHORUS</td><td>RATE · DEPTH · STEREO · MIX (at 100 with the send full it becomes a vibrato)</td></tr>
+    <tr><td>SLICER</td><td>MODE OFF/GATE/STUT · PAT 1–16 · RATE 1/8…32T · DEPTH</td></tr>
+    <tr><td>SL BUS, SL BUS 2</td><td>What goes into the slicer: T1–T6 on or off, and FX (the effect returns)</td></tr>
+    <tr><td>SL PITCH</td><td>A 16-step pitch sequence for the repeats: STEP · PITCH ±24 · LEN · QUANT CHR or SCL</td></tr>
+  </tbody></table></div>
+  <ul data-level="advanced">
+    <li><b>FEEDBK past 100 %</b> on ANALOG grows into a soft, held self-oscillation; DIGITAL stops at 100 %. TONE is resonant, so high feedback with TONE near either end rings at that band (dub).</li>
+    <li><b>Long delay times</b> run the line at half rate past 0.74 s and quarter rate past 1.49 s, so long tails get darker (top end about 10 kHz, then 5 kHz). Crossing those points empties the line with a short fade.</li>
+    <li><b>The gates</b> keep the return open while the send is louder than about −36 dB, then hold for GATE/64 of a quarter (64 is one quarter) and close: a gated snare reverb, or echoes that stop with the phrase.</li>
+    <li><b>LOAD</b> changes the models: LITE plays SHIMMER and CLOUD as ROOM and RESO as SPRING, and the GRAIN delay plain; ECO plays every reverb as SPRING and drops the chorus and slicer. Your settings stay and come back when LOAD does.</li>
+    <li>CLOUD at maximum SIZE freezes. Each part keeps its own slicer settings.</li>
+  </ul>
 </section>
 
 <!-- ===================================================== SONG -->
@@ -658,6 +794,31 @@
   <div id="genre-table" data-level="core"></div>
   <h2 id="dice" data-level="core">UNDO and RESOUND</h2>
   <p data-level="core"><b>GLO held + G4</b> (or REC held alone and let go) goes back one big change: a dice roll, a cleared track, a new project, a generated piece, a part saved over, a SEQ EDIT action. Again redoes it. It keeps one step and is gone after power-off. <b>GLO held + A4</b> is RESOUND: every track gets a new sound for its role, the notes stay.</p>
+  <h2 id="song-deep" data-level="advanced">Song tools in depth</h2>
+  <h3 id="take-deep" data-level="advanced">JAM, TAKE and LOCK</h3>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th></th><th>JAM</th><th>TAKE</th></tr></thead><tbody>
+    <tr><td>KNOB 1</td><td>TRACK</td><td>CHANGE (which change of the take, n/N)</td></tr>
+    <tr><td>KNOB 2</td><td>PART A–D</td><td>WHEN (bar.beat.16th)</td></tr>
+    <tr><td>KNOB 3</td><td>SWITCH: AT ONCE, 1/16, 1/8, 1/4, 1/2, BAR</td><td>PART</td></tr>
+    <tr><td>KNOB 4</td><td>TAKE FREE or LOCK</td><td>BARS (the take's length)</td></tr>
+    <tr><td>OCT+ · OCT−</td><td>GO · that track stops next bar (after a LOCK round, undoes it)</td><td>New change · delete change</td></tr>
+    <tr><td>F3–B3</td><td>Part A–D on every track</td><td>—</td></tr>
+  </tbody></table></div>
+  <ul data-level="advanced">
+    <li><b>Recording a take</b>: REC on JAM (or SAVE + E5 anywhere) starts on the next bar line and writes every change a 16th exact; REC again or stop ends it on a bar. It replaces the old take and is kept with the project.</li>
+    <li><b>LOCK</b> loops the take while you jam over it; a track you moved shows YOU. In LOCK, pick a track and press REC (REC TRACK) to re-record that track's changes for one round; OCT− puts the round back.</li>
+    <li>Choosing a sequence on JAM, or on SEQ › STEP's KNOB 1, ends a playing song or quick chain and puts PLAY back to PART.</li>
+  </ul>
+  <h3 id="scenes" data-level="advanced">Scenes and saving a song as</h3>
+  <p data-level="advanced">A scene is stored per ARRANGE row and recalls the track mutes, the DRUM-X group mutes, the macros M1–M4 and the punch-in effects being held when that row starts. It stays in force over later rows that have none, and only applies when a song plays, not in a quick chain. To copy a song to another project: SAVE › PROJECTS, KNOB 1 the destination, KNOB 4 right, OCT+; on the NAME screen KNOB 3 chooses the whole <b>SONG</b> or only the <b>LOOP</b>. Stop first, or it says STOP TO SAVE.</p>
+  <h3 id="formloop" data-level="advanced">FORM MY LOOP</h3>
+  <p data-level="advanced">Set GENERATOR 1's FORM to <b>MY LOOP</b> and press OCT+: the generator turns the loop you're playing into a song in the chosen genre without touching your loop. Your loop becomes part A, the drop. It reads your key and mode from the notes (the bass tells the tonic), re-harmonises each seed, adds bass, chords or a counter-melody only on empty tracks, and writes B (verse), C (build with a roll and filter sweep) and D (break) on your sounds. RANDOM picks a genre from your tempo and drums. Muted tracks stay muted; tempo and swing stay yours. UNDO brings your loop back.</p>
+  <h3 id="undo-deep" data-level="advanced">Dice and UNDO, exactly</h3>
+  <ul data-level="advanced">
+    <li><b>Sound dice</b> (EDIT held + SELECT): a random factory preset of the engine with each parameter moved up to a quarter of its range; on DRUM both sides of every sound. KEEP DICED SOUND? asks; SELECT rolls again, OCT+ keeps, OCT− restores. <b>DICE MACROS</b> is HOME held + SELECT on HOME › MACROS. The LFO, FX and sequence dice are gone.</li>
+    <li><b>UNDO covers</b>: dice, a cleared track, CLEAR ALL SEQUENCES, NEW PROJECT, INIT and RECALL, clearing automation, a part loaded from PART SLOTS, every SEQ EDIT action, steps cleared with step keys + EDIT, RESOUND, DICE MACROS and a part saved over from the SAVE layer.</li>
+    <li><b>UNDO doesn't cover</b>: part jumps, quick chains and RECALL from the SAVE layer, switching project, CLEAR SONG, deleting a row, the saves on PART SLOTS, PROJECTS and USER, loading presets, or ordinary knob turns. It's unavailable while a song plays and is lost at power-off. G4 breathes on the GLO map when there is something to undo.</li>
+  </ul>
 </section>
 
 <!-- ===================================================== PERFORM -->
@@ -702,9 +863,9 @@
     <tr><td>PADS</td><td>MODE · START · QUANT · LATCH</td><td>One pad per track (see <a href="#pads">PADS</a>).</td></tr>
     <tr><td>MIXER</td><td>LEVEL · PAN · MUTE · BPM / DJ FILT</td><td>A tap of OCT+ swaps KNOB 4 between the tempo and the DJ FILTER.</td></tr>
     <tr><td>SENDS</td><td>CHORUS · DLY · REV</td><td>The selected track's sends.</td></tr>
-    <tr><td>GLOBAL</td><td>BPM · SWING · CLOCK · TUNE</td><td>Tempo, global swing, the clock source and master tune.</td></tr>
-    <tr><td>GLOBAL ENVELOPE</td><td>ATK · DEC · SUS · REL</td><td>Scales every track's envelope at once; centre leaves them alone.</td></tr>
-    <tr><td>SYSTEM</td><td>TRACKS · LOAD · ROUTE · CPU</td><td>TRACKS 4 or 6, LOAD FULL / LITE / ECO, MIDI ROUTE and the CPU meter.</td></tr>
+    <tr><td>GLOBAL</td><td>BPM · SWING · CLOCK · TUNE</td><td>BPM 40–240, global swing, CLOCK (INT, USB +BT, TRS) and TUNE ±50. With an external clock, TAP and GLO + PLAY restart are off.</td></tr>
+    <tr><td>GLOBAL ENVELOPE</td><td>ATK · DEC · SUS · REL</td><td>Scales every track's envelope at once, x0.25 (left) to x3.97 (right) in 19 steps each side; centre (OFF) leaves them alone. It acts like a modulation, so no track's own knob moves. It reaches ENV, ENV DEST and a kit's DECAY, but not ENV 2, filter envelopes or FM6 operator envelopes.</td></tr>
+    <tr><td>SYSTEM</td><td>TRACKS · LOAD · ROUTE · CPU</td><td>TRACKS 4 or 6, LOAD FULL / LITE / ECO, ROUTE (CH1-6: channels 1–6 play tracks 1–6 and 7–16 are ignored; SEL: every channel plays the selected track) and the CPU meter.</td></tr>
     <tr><td>KEY SPLIT</td><td>SPLIT · LOW TRK · HIGH TRK · KEY CUT</td><td>Two tracks on the keys, one each side of a split.</td></tr>
   </tbody></table></div>
   <figure class="real-screen"><img src="assets/screens/x-glo.png" alt="The real JIANT FM GLO MIXER page" loading="lazy" width="480"></figure>
@@ -717,6 +878,7 @@
   </ul>
   <h2 id="tracks-load" data-level="core">TRACKS and LOAD</h2>
   <p data-level="core"><b>TRACKS 4</b> (the default) leaves T5 and T6 asleep: they keep their sound and steps and cost nothing. <b>TRACKS 6</b> wakes them; watch the load number in the header. <b>LOAD</b> LITE and ECO swap heavy effects for lighter ones and cut voices when the CPU runs out; projects keep their settings.</p>
+  <p data-level="advanced"><b>LOAD in detail</b>: LITE also limits FM6 to two voices and draws the screen lighter. ECO adds a light SPRING for every reverb, no slicer, no chorus, at most 4 voices a synth track and 6 voices in all (8 otherwise, 12 with both CPU cores), and trims nearly silent tails when the load climbs. LOAD frees CPU, not memory. Asleep tracks (TRACKS 4) say T5-T6 ASLEEP if something tries to play them.</p>
   <h2 id="life" data-level="advanced">LIFE</h2>
   <p data-level="advanced">HOME › LIFE makes the tracks move each other: FILTER, TIMBRE, STEREO and FX say how much each track's neighbours push that part of its sound. 0 is off; past 80 each sweeps its whole range. It costs two or three points of CPU.</p>
 </section>
@@ -740,6 +902,23 @@
   <figure class="real-screen" data-level="core"><img src="assets/screens/x-save.png" alt="The real JIANT FM SAVE page" loading="lazy" width="480"></figure>
   <h2 id="backup">The complete backup</h2>
   <p>The <a href="https://juanjiant-bit.github.io/JIANT/webapp/editor/" target="_blank" rel="noopener">web editor</a>'s <b>Save backup</b> downloads one file with the music now, all six projects with their four parts, the arrangements and scenes, the 32 user presets and the settings. <b>Restore backup</b> puts all of it back. Back up before updating, before returning to the official firmware, and whenever you finish something you love.</p>
+  <h2 id="saving-deep" data-level="advanced">Saving in depth</h2>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>SAVE › TOOLS (TARGET, then ACTION, then hold OCT+)</th><th>Does</th></tr></thead><tbody>
+    <tr><td>PROJECT · CLEAR</td><td>A new project: power-on sounds, no steps, defaults for mix, effects, tempo and slicer, an empty song. Saved projects, user presets, MENU, clock, tune and MIDI stay. UNDO brings the music back.</td></tr>
+    <tr><td>TRACK · CLEAR</td><td>The selected track's steps and automation (same as REC + F3)</td></tr>
+    <tr><td>SOUND · INIT</td><td>The engine's plain sound</td></tr>
+    <tr><td>SONG · DEL ROW / CLEAR</td><td>Delete the row selected on ARRANGE / the whole arrangement. Neither can be undone.</td></tr>
+    <tr><td>SYSTEM · CPU</td><td>CPU TEST: a deliberately heavy song to measure load and listen for clicks. UNDO puts your music back.</td></tr>
+  </tbody></table></div>
+  <ul data-level="advanced">
+    <li><b>Loading a part</b> while the loop plays lands on the next bar; stopped, it replaces the music, including the tempo, effects, MIDI routing and clock settings stored with it.</li>
+    <li><b>Saving over a part</b> asks OVERWRITE A? once per part; GLO + G4 afterwards puts the old content back. Layer saves (SAVE + C4–F4) reach flash only when you stop, so stop before switching off.</li>
+    <li><b>Save as</b>: on PROJECTS pick another project with KNOB 1, KNOB 4 SAVE, OCT+. On NAME, KNOB 3 picks <b>SONG</b> or <b>LOOP A–D</b> (the music now into one part). Into a project with music, a LOOP asks LOOP TO PROJECT nB: OCT+ KEEP writes only that part, OCT− CLEAR also clears the other parts and the arrangement. Saving a generator draft this way makes that project the open one.</li>
+    <li><b>The NAME screen</b> (SAVE held + C5 renames): 12 characters. White keys type phone-style (AB, CD, EF… then 123, 456…; tap again within 0.8 s for the next character). Black keys: F♯ cursor left, G♯ space, A♯ cursor right, C♯ delete, D♯ letters/numbers. KNOB 1 moves the cursor, KNOB 2 changes the character, OCT+ writes, OCT− cancels.</li>
+    <li><b>Projects older than V10.7</b> say OLD PROJECT: OPEN IN STUDIO and are left untouched in flash; JIANT Studio's converter brings them up to date. Felucca 1.x and JIANT up to 0.5 formats need V10.7.13 or earlier.</li>
+    <li><b>Messages</b>: STOP TO SAVE (flash writes only when stopped), SAVED (NO FLASH) (the flash chip wasn't found; the save survives a reset but not power-off), SECTION 90% FULL / SECTION FULL (a part has a fixed size; very busy music with lots of automation can outgrow it, and the stored part is left as it was).</li>
+    <li>After a crash or failed start the autosave is not restored, in case the music caused it.</li>
+  </ul>
 </section>
 
 <!-- ===================================================== SETUP -->
@@ -765,6 +944,33 @@
     <li><b>Channel 16</b> runs the song: program 0–3 jumps to part A–D, 16–21 loads project 1–6.</li>
   </ul>
   <div id="midi-table" data-level="core"></div>
+  <h2 id="midi-deep" data-level="advanced">MIDI, USB and Bluetooth in depth</h2>
+  <ul data-level="advanced">
+    <li><b>MIDI OUT</b>: KEYS sends the keys; CLOCK adds 24 ppq clock with START/STOP while CLOCK is INT, running even when stopped; ALL adds every note the FM-1 plays (sequencer, arp, PLAYHEADS, punch-in repeats) and, when you turn a panel knob, its NRPN. There's no MIDI out on the TRS jack.</li>
+    <li><b>Program change</b> on a track's channel loads sound <i>n</i>+1 of the PRESETS list in its old fixed order (ANALOG, FM6, PHASE, MATH, VOICE, WHEEL, NOISE, DRUM, ANIMAL), so older setups keep loading the same sounds. Only the first 128 sounds are reachable, which ends inside ANIMAL, so user presets can't be called this way. Channel 16 never loads a sound.</li>
+    <li><b>Fixed CCs</b> per track: CC5 glide, CC7 level, CC10 pan, CC71 resonance, CC72 release, CC73 attack, CC74 cutoff, CC75 decay, CC91 reverb, CC93 chorus, CC94 delay, <b>CC16–23</b> the engine's E1–E8, CC102/103 post filter cutoff/resonance, CC104 drive, CC105 sustain. CC1, CC11 and channel aftertouch are MOD sources (MODW, EXPR, AT). Pitch bend, CC64, CC120 and CC123 work. Incoming CCs record as automation.</li>
+    <li><b>NRPN</b> (up to 14 bits): a track parameter is CC99 = 0, CC98 = its number, then CC6 (and CC38 for the fine part) on the track's channel. A global (tempo, swing, buses, slicer, DJ FILTER…) is CC99 = 1 on channel 16. The numbers are in the firmware's docs/NRPN.md. <span class="badge unverified">numbers not tabulated here</span></li>
+    <li><b>MIDI LEARN</b>: MENU › CONTROL › LEARN SEL TRACK (the CC follows the selected track) or FIXED TRK, close the MENU, turn a knob, send the CC. Up to ten (LEARN FULL); CLEAR ALL forgets them. CC0/32, CC1, CC6/38/96–101, CC11, CC64 and CC120–127 can't be learned. Learned CCs live in the settings, not the project, and work on any channel over USB, TRS and Bluetooth. MIDI MAP picks FACTORY, CUSTOM ADD (map plus learned; a learned CC wins) or CUSTOM.</li>
+    <li><b>Bluetooth MIDI</b>: MENU › SYSTEM › BLUETOOTH ON (stopped the first time); it shows ADV, then CONN. The device is named JIANT FM-1. It carries notes, CCs, program change, bend and clock (CLOCK USB +BT) both ways, but no SysEx, so the editor and updates stay on USB. Keep the phone app in the foreground.</li>
+    <li><b>PROX and AIR</b>: OCT+ on the BLUETOOTH row opens the PROX page. Hold the phone a metre away and press OCT− (FAR), then on the FM-1's top left and press OCT+ (NEAR); each point is measured over about 2.5 s. Then pick SRC PROX on a MOD slot. AIR only listens to devices around you, so a hand near the antenna works without a phone in it; it needs some Bluetooth devices nearby.</li>
+    <li><b>USB HOST</b> (experimental): MENU › SYSTEM › USB › HOST, then close the MENU. A class-compliant MIDI keyboard or controller, or a 16-bit 44.1/48 kHz audio interface, plugs straight in. The FM-1 doesn't power the port, so use a powered hub or a self-powered device. While HOST is on there's no computer link (no editor, no stems), and it's never saved, so the FM-1 always starts as a normal USB device.</li>
+    <li><b>Stems</b>: USB mode STEMS gives an 8-channel input (T1–T6 mono, then the FX return in stereo), all before the master. Record at LOAD FULL and USB LEVEL −6 dB or lower for headroom. Offline, the emulator page's Stems section renders T1–T6 and MIX as WAV files from a backup, faster than real time.</li>
+    <li><b>Outside audio</b>: USB mode IN+OUT makes the FM-1 a USB speaker too (stereo, 44.1 kHz); HOST takes an interface; STEMS+IN is for the phone app. The input sounds only on a track with the <b>EXT</b> engine. INPUT page: SOURCE (IN 1, IN 2, 1+2, STEREO, SWARM) · GAIN · GATE · MODE THRU or KEYS. COLOR page: WIDTH · RING (KEYS mode, a ring mod at the played note) · BITS · RATE. KEYS opens the input only while a note plays, at the track's envelope: a trance gate from 1/16 steps. The MOD source <b>IN ENV</b> follows the input level, so a negative amount ducks the synths when you speak.</li>
+  </ul>
+  <h2 id="menu-deep" data-level="advanced">MENU rows and their values</h2>
+  <div class="tablewrap" data-level="advanced"><table><thead><tr><th>Row</th><th>Values (default in bold)</th></tr></thead><tbody>
+    <tr><td>COLOR</td><td>GREY, GREEN, AMBER, ICE, VIOLET, ROSE, PAPER, HI-CON, NIGHT, MONO, <b>JIANT</b></td></tr>
+    <tr><td>SCOPE · LARGE · ANIM</td><td><b>OFF</b>/ON (the creature alone, or with the scope card) · OFF/ON big labels · ON/OFF value animation</td></tr>
+    <tr><td>LEDS · SCREEN OFF · SAVER</td><td>OFF, DIM LO, <b>DIM HI</b>, INV · <b>NEVER</b>, 5–60 MIN · OFF, 1, <b>3</b>, 5, 10 MIN</td></tr>
+    <tr><td>HELP · PRESETS · PANEL</td><td>ON/OFF header hints · <b>SCROLL</b> or MENU list · <b>AUTO</b>, A, B (for late-2026 screens; OCT− + SAVE at power-on forces A)</td></tr>
+    <tr><td>HOLD · KNOB ACCEL · FX LATCH · BPM LOCK</td><td>0.3, <b>0.4</b>, 0.5, 0.6 s · <b>ON</b>/OFF · <b>OFF</b>/ON · OFF/ON (dice keep the tempo)</td></tr>
+    <tr><td>VELOCITY · VEL MIN · AFTERTOUCH · VEL LEARN</td><td>OFF, SOFT, <b>NORMAL</b>, HARD · 1–80 (<b>20</b>) · OFF, LOW, <b>MID</b>, HIGH · <b>ON</b>, OFF, RESET</td></tr>
+    <tr><td>SPEAKER EQ · USB LEVEL</td><td>FLAT, LOWCUT, BASS+ · MASTER, FIXED, −6/−12/−18/−24 dB</td></tr>
+    <tr><td>CLICK · CLICK LEVEL · COUNT-IN · OCT BEND</td><td>OFF, REC, ON · LOW, MID, HIGH · OFF, 1 BAR, 2 BARS · OFF, 1, <b>2</b>, 3, 4, 5, 7, 12 ST</td></tr>
+    <tr><td>USB</td><td><b>AUDIO</b>, STEREO (helps macOS 13–15 see the input), STEMS, IN+OUT, STEMS+IN, HOST</td></tr>
+    <tr><td>RESTORE LAST · CPU CORES · CPU CLOCK</td><td><b>OFF</b>/ON · 1 or <b>2</b> cores · <b>360</b> or 320 MHz (both from the next start)</td></tr>
+    <tr><td>BLUETOOTH · CALIBRATION · ABOUT</td><td><b>OFF</b>, ON, AIR (OCT+ opens PROX) · OCT+ opens HARDWARE CALIBRATION · version, QR code, LAST CRASH (kept across power-off) and credits</td></tr>
+  </tbody></table></div>
   <h2 id="webtools">The web tools</h2>
   <p>All on the <a href="https://juanjiant-bit.github.io/JIANT/" target="_blank" rel="noopener">official site</a>, in Chrome or Edge: the emulator, the installer, the editor (every parameter, FM6 patches, MATH formulas, projects and the complete backup), Studio (projects, backups and conversion of old projects) and the velocity view. See <a href="#companions">the companion pages</a>.</p>
 </section>
@@ -836,7 +1042,22 @@
     <li>The FM, analog and basics labs are small browser models to hear an idea, not JIANT FM's own sound. <span class="badge unverified">model</span></li>
     <li>Parts of the official manual are older than V10.9.07: the FX layer's KNOB 1 is the DJ FILTER (KNOB 2–4 are M2–M4, not M1–M4), and the macros are no longer on a held LFO. This guide follows the firmware. <span class="badge unverified">manual out of date</span></li>
   </ul>
-  <div class="callout note"><b>Found a mistake?</b><p>JIANT FM changes quickly. When this guide and the official manual disagree, the manual and the firmware win.</p></div>
+  <h2 id="manual-diff">Where the manual and the firmware differ</h2>
+  <p>Checked against the V10.9.07 source and, where it shows on screen, the running firmware. This guide follows the firmware in every case.</p>
+  <div class="tablewrap"><table><thead><tr><th>Topic</th><th>Official manual says</th><th>V10.9.07 firmware does</th></tr></thead><tbody>
+    <tr><td>Macros on a held button</td><td>Hold LFO for the macros, with LATCH; troubleshooting says "press LFO"</td><td>The LFO layer was removed in V10.7.66; the macros are on the FX layer</td></tr>
+    <tr><td>FX layer knobs</td><td>KNOB 1–4 are M1–M4</td><td>KNOB 1 is the DJ FILTER, KNOB 2–4 are M2–M4</td></tr>
+    <tr><td>DRUM-X pages</td><td>About 13 pages: KIT 3, KIT 4, X-MOD, LEVELS, STEREO, with FM ENV, FOLD, BP, FEEDBK, LAYER</td><td>Nine pages since V10.7.63: KIT, KIT 2, LEVEL, SOUND 1–4, CROSS MOD, FILTER. KEY MAP moved to SOUND 4, GLUE to KIT 2, IMAGE to FILTER; SNAP and BODY replaced FM ENV and FOLD</td></tr>
+    <tr><td>ANIMAL modes</td><td>Five modes</td><td>Six: DOG was added in V10.9.00 (MOUTH, GROWL, SIZE / HOWL, RATE, GROUP, RASP)</td></tr>
+    <tr><td>ANIMAL presets</td><td>24, from CMOS BIRD to PURR</td><td>31, with a different list (CRICKET PLK, GLASS FROG, SWARM PAD, HIVE MIND, DOG, HOWL…)</td></tr>
+    <tr><td>VOICE languages</td><td>Spanish, English, Japanese</td><td>Nine: ES, EN, JA, RU, DE, FR, ZH, PT, GN</td></tr>
+    <tr><td>VOICE WORDS page</td><td>LANG, LYRIC, POS; SOURCE page BUZZ BREATH Q LOOP</td><td>LANG, LYRIC, CONS; POS is on the VOWELS page, and Q is labelled RESO</td></tr>
+    <tr><td>CHORD types</td><td>The older list</td><td>Adds POP, JAZZ, SOUL, DREAM and QUART</td></tr>
+    <tr><td>GLO page order</td><td>MIXER → SETUP → ENV → PADS in one place, PADS first in another</td><td>PADS → MIXER → SETUP → ENVELOPE</td></tr>
+    <tr><td>Voice budget</td><td>The VOICE section says 8 voices shared</td><td>8 on one core, 12 with CPU CORES 2 (the default); 6 on LOAD ECO</td></tr>
+    <tr><td>SEQ EDIT amounts</td><td>ROTATE ±15, SHIFT ±16, TRANSP ±12, OCTAVE ±2, REPEAT x2–x8</td><td>ROTATE and SHIFT ±63, TRANSP ±48, OCTAVE ±8, REPEAT up to 9 (FILL), applied as you turn for six of them</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><b>Found a mistake?</b><p>JIANT FM changes quickly. When this guide disagrees with the firmware, the firmware wins; the official manual sometimes lags behind it, as the table above shows.</p></div>
 </section>
 
 <footer class="footer"><p>JIANT FM Field Guide · an unofficial guide to <a href="https://github.com/juanjiant-bit/JIANT" target="_blank" rel="noopener">JIANT FM</a> V10.9.07 on the M-VAVE FM-1. Not affiliated with Juan Jiant, Hügelton Instruments or M-VAVE. Guide code MIT; emulator and screens GPL-3.0.</p></footer>
